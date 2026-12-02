@@ -1,7 +1,10 @@
 # 使用者程式：每個 programs/X.c 編成 build/X.EXE（ELF 格式，副檔名借用 DOS 的）
+#
+# -march=x86-64 一定要寫：有些新版的編譯環境預設會產生新 CPU 才有的指令（例如 BMI2 的 shlx），
+# QEMU 模擬的 CPU 不認得，程式一跑就是 Invalid Opcode（例外 6）。
 CC := gcc
 CFLAGS := -std=gnu11 -O2 -Wall -Wextra -ffreestanding -fno-stack-protector -fno-pic \
-          -fno-builtin -m64 -mgeneral-regs-only -nostdlib -static
+          -fno-builtin -m64 -march=x86-64 -mtune=generic -mgeneral-regs-only -nostdlib -static
 LDFLAGS := -Wl,-T,user.ld -Wl,--build-id=none -no-pie
 
 SRCS := $(wildcard programs/*.c)
