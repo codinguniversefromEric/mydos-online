@@ -25,7 +25,32 @@ static void draw_char(uint64_t px, uint64_t py, char ch, uint32_t f, uint32_t b)
         }
     }
 }
-static void cursor(uint32_t c) { fill_rect(cell_x(cx), cell_y(cy) + CELL_H - 3, CELL_W, 3, c); }
+// 游標：畫之前先把底下的像素存起來，移走時原樣還原。
+// （早期的寫法是用背景色擦掉，但遊戲裡游標底下常常是彩色方塊，擦完會留下一條線）
+#define CUR_H 3
+static uint32_t cur_save[CUR_H][CELL_W];
+static uint64_t cur_px, cur_py;
+static int cur_on;
+
+static void cursor_hide(void) {
+    if (!cur_on) return;
+    for (int y = 0; y < CUR_H; y++)
+        for (int x = 0; x < CELL_W; x++) row_ptr(cur_py + y)[cur_px + x] = cur_save[y][x];
+    cur_on = 0;
+}
+
+static void cursor_show(void) {
+    cursor_hide();
+    cur_px = cell_x(cx);
+    cur_py = cell_y(cy) + CELL_H - CUR_H;
+    for (int y = 0; y < CUR_H; y++)
+        for (int x = 0; x < CELL_W; x++) {
+            uint32_t *p = &row_ptr(cur_py + y)[cur_px + x];
+            cur_save[y][x] = *p;
+            *p = fg;
+        }
+    cur_on = 1;
+}
 static void recalc(void) { cols = (fb_w - 2 * MARGIN) / CELL_W; rows = (fb_h - top_px) / CELL_H; }
 void term_init(struct limine_framebuffer *fb) {
     fb_base = fb->address; fb_pitch = fb->pitch; fb_w = fb->width; fb_h = fb->height;
@@ -43,10 +68,10 @@ int term_rows(void) { return (int)rows; }
 
 void term_goto(int col, int row) {
     if (col < 0 || row < 0 || (uint64_t)col >= cols || (uint64_t)row >= rows) return;
-    cursor(bg);
+    cursor_hide();
     cx = col;
     cy = row;
-    cursor(fg);
+    cursor_show();
     serial_ansi_goto(col, row);
 }
 
@@ -59,9 +84,10 @@ void term_status_right(const char *text) {
         draw_char(x + i * CELL_W, 4, text[i], 0xFFFFFF, STATUS_BG);
 }
 void term_clear(void) {
+    cursor_hide();
     fill_rect(0, top_px, fb_w, fb_h - top_px, bg);
     cx = cy = 0;
-    cursor(fg);
+    cursor_show();
     serial_ansi_clear();
 }
 static void scroll(void) {
@@ -77,7 +103,7 @@ void term_putc(char c) {
     if (c == '\n') serial_putc('\r');
     if (c == '\b') serial_puts("\b \b");    // 遠端終端機的退格只移游標，要自己蓋掉
     else serial_putc(c);
-    cursor(bg);
+    cursor_hide();
     switch (c) {
     case '\n': newline(); break;
     case '\r': cx = 0; break;
@@ -85,5 +111,5 @@ void term_putc(char c) {
     case '\t': cx = (cx + 8) & ~7ULL; if (cx >= cols) newline(); break;
     default: draw_char(cell_x(cx), cell_y(cy), c, fg, bg); if (++cx >= cols) newline();
     }
-    cursor(fg);
+    cursor_show();
 }

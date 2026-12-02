@@ -77,6 +77,11 @@ make serve-web                          # 本機預覽：http://localhost:8000
 HELP                    列出所有指令
 DIR \BIN                看有哪些程式
 DEMO Ada                批次檔示範
+GAMES                   列出所有遊戲
+SNAKE                   貪食蛇
+BLOCKS                  落下積木
+MINES                   踩地雷（MINES 2 是 16×16 中級）
+2048                    數字合併
 GUESS                   猜數字
 LIFE                    生命遊戲動畫，按任意鍵結束
 CRASH                   程式故意寫壞記憶體，看系統怎麼保護自己
@@ -101,7 +106,7 @@ src/                核心
   shell.c cmd_fs.c batch.c  命令列
 user/               使用者程式
   lib/              迷你 C 函式庫
-  programs/         HELLO GUESS WC UPPER LIFE CRASH
+  programs/         遊戲 SNAKE BLOCKS MINES 2048，以及 HELLO GUESS WC UPPER LIFE CRASH
 disk/               C 槽的初始內容（AUTOEXEC.BAT、README.TXT…）
 web/                網頁版（index.html、QEMU Wasm 載入腳本）
 tools/              下載 QEMU Wasm、發佈到 GitHub Pages 的腳本
@@ -121,6 +126,7 @@ docs/               每個里程碑的教學
 | [7](docs/milestone7-tutorial.md) | v0.7 | ring 3、系統呼叫、ELF、範例程式 |
 | [8](docs/milestone8-tutorial.md) | v1.0 | 批次檔、AUTOEXEC.BAT、指令歷史 |
 | [網頁版](docs/web-tutorial.md) | v1.0 | 序列埠鍵盤、ANSI 跳脫碼、QEMU Wasm、GitHub Pages |
+| [遊戲](docs/games-tutorial.md) | v1.0 | 遊戲迴圈、非阻塞輸入、只重畫變動的格子、方塊位元遮罩、展開演算法 |
 | [留言簿](docs/guestbook-setup.md) | v1.0 | OSC 跳脫序列、就地修改磁碟映像、Supabase 與 Row Level Security |
 
 每個里程碑都是一個 git commit，可以用 `git log` 和 `git show` 看每一步改了什麼。

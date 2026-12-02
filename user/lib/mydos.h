@@ -6,6 +6,26 @@
 #include <stdarg.h>
 #include "../../src/syscall_nums.h"
 
+// ---- 特殊按鍵（getkey / pollkey 的回傳值，跟核心的 keyboard.h 一致）----
+#define KEY_ESC   27
+#define KEY_UP    0x80
+#define KEY_DOWN  0x81
+#define KEY_LEFT  0x82
+#define KEY_RIGHT 0x83
+
+// ---- 常用顏色（0xRRGGBB）----
+#define C_BLACK   0x000000
+#define C_GRAY    0xC0C0C0
+#define C_WHITE   0xFFFFFF
+#define C_RED     0xFF5555
+#define C_GREEN   0x55FF55
+#define C_YELLOW  0xFFFF55
+#define C_BLUE    0x5555FF
+#define C_CYAN    0x55FFFF
+#define C_MAGENTA 0xFF55FF
+#define C_ORANGE  0xFFAA00
+#define C_DGRAY   0x555555
+
 // ---- 系統呼叫 ----
 __attribute__((noreturn)) void exit(int code);
 int   getkey(void);                     // 等一個按鍵
