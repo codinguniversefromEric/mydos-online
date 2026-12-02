@@ -14,8 +14,8 @@ const Scores = (() => {
     const headers = !enabled ? {} : cfg.anonKey.startsWith('eyJ')
         ? { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey }
         : { apikey: cfg.anonKey };
-    const GAMES = ['SNAKE', 'BLOCKS', '2048'];
-    const MAX = { SNAKE: 3840, BLOCKS: 10000000, 2048: 4000000 };     // 跟 docs/sql/scores.sql 一致
+    const GAMES = ['SNAKE', 'BLOCKS', '2048', 'CODEWORD'];
+    const MAX = { SNAKE: 3840, BLOCKS: 10000000, 2048: 4000000, CODEWORD: 1200 };     // 跟 docs/sql/scores.sql 一致
     let boards = {};                     // { SNAKE: [{name, score, created_at}], … }
     let failed = false;
     let lastSubmit = 0;

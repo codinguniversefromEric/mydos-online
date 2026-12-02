@@ -82,6 +82,8 @@ SNAKE                   貪食蛇
 BLOCKS                  落下積木
 MINES                   踩地雷（MINES 2 是 16×16 中級）
 2048                    數字合併
+CODEWORD                猜 6 個字母的電腦單字（HIT／NEAR 推理）
+SCORES                  線上排行榜（網頁版）
 GUESS                   猜數字
 LIFE                    生命遊戲動畫，按任意鍵結束
 CRASH                   程式故意寫壞記憶體，看系統怎麼保護自己
@@ -106,7 +108,7 @@ src/                核心
   shell.c cmd_fs.c batch.c  命令列
 user/               使用者程式
   lib/              迷你 C 函式庫
-  programs/         遊戲 SNAKE BLOCKS MINES 2048，以及 HELLO GUESS WC UPPER LIFE CRASH
+  programs/         遊戲 SNAKE BLOCKS MINES 2048 CODEWORD，以及 HELLO GUESS WC UPPER LIFE CRASH
 disk/               C 槽的初始內容（AUTOEXEC.BAT、README.TXT…）
 web/                網頁版（index.html、QEMU Wasm 載入腳本）
 tools/              下載 QEMU Wasm、發佈到 GitHub Pages 的腳本
