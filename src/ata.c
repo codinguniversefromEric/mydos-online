@@ -1,5 +1,6 @@
 #include "timer.h"
 #include "ata.h"
+#include "stats.h"
 #include "io.h"
 #include "string.h"
 
@@ -87,6 +88,7 @@ int ata_read(uint32_t lba, uint32_t count, void *buf) {
             delay400();
             if (wait_ready(1)) return -1;
             for (int i = 0; i < 256; i++) *p++ = inw(ATA_DATA);
+            kstats.sectors_read++;
         }
         lba += n; count -= n;
     }
@@ -102,6 +104,7 @@ int ata_write(uint32_t lba, uint32_t count, const void *buf) {
             delay400();
             if (wait_ready(1)) return -1;
             for (int i = 0; i < 256; i++) outw(ATA_DATA, *p++);
+            kstats.sectors_written++;
         }
         lba += n; count -= n;
     }

@@ -16,7 +16,8 @@
 
     function apply() {
         document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
-        document.title = TITLE[lang];
+        const h = document.documentElement.dataset;          // 其他頁面可以用 data-title-zh / data-title-en 指定自己的標題
+        document.title = (lang === 'en' ? h.titleEn : h.titleZh) || TITLE[lang];
         document.querySelectorAll('[data-en]').forEach((el) => {
             if (el.dataset.zh === undefined) el.dataset.zh = el.innerHTML;
             el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.zh;

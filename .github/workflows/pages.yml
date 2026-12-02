@@ -31,6 +31,10 @@ jobs:
       - name: Build MYDOS and the web page
         run: make web
 
+      # 網頁裡的 script 網址加上這次的 commit 編號（?v=…），部署後訪客一定拿到新檔
+      - name: Stamp script URLs with the commit id
+        run: sed -i "s/__BUILD__/${GITHUB_SHA::8}/g" web/index.html
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

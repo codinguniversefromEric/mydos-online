@@ -4,7 +4,7 @@
 
 ## Goal and result
 
-After a game of SNAKE, BLOCKS, 2048 or CODEWORD, type your name to get onto a board shared by every visitor:
+After a game of SNAKE, BLOCKS, 2048, CODEWORD or DEFRAG, type your name to get onto a board shared by every visitor:
 
 ```text
 Thanks for playing 2048! Score 3120, best 3120.
@@ -57,7 +57,7 @@ The key on the web page is public, so anyone can call the Supabase API directly 
 
 | Protection | How |
 | --- | --- |
-| Impossible scores | Table checks: SNAKE at most 3840 (24×16 cells, 10 points per fruit), 2048 at most 4 million, BLOCKS at most 10 million, CODEWORD at most 1200 (solved on the first try) |
+| Impossible scores | Table checks: SNAKE at most 3840 (24×16 cells, 10 points per fruit), 2048 at most 4 million, BLOCKS at most 10 million, CODEWORD at most 1200 (solved on the first try), DEFRAG at most 12000 |
 | Stuffing extra columns | Column privileges only allow `game`, `name`, `score`; the database sets the time; no updates, no deletes |
 | Names carrying escapes or HTML | The kernel filters first; only ASCII goes into `SCORES.TXT`; the page window uses `textContent` |
 | Flooding | At most 30 entries per minute site-wide; the page sends at most once every 10 seconds |
@@ -66,7 +66,7 @@ If you see an absurd score, delete it in Supabase under **Table Editor → score
 
 ## Setup
 
-In Supabase's **SQL Editor**, paste `docs/sql/scores.sql` and click **Run**. It shares the guestbook's project and `guestbook-config.js`, so no other settings change.
+In Supabase's **SQL Editor**, paste `docs/sql/scores.sql` and click **Run**. If you already ran an older version, run `docs/sql/scores-add-defrag.sql` instead so the board accepts DEFRAG. It shares the guestbook's project and `guestbook-config.js`, so no other settings change.
 
 ## Exercises
 

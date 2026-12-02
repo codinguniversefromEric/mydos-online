@@ -1,0 +1,161 @@
+/* MYDOS App Studio：2010 年代風格的手機 app 開發工具（MYDOS 自己的設計） */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 13px "Lucida Grande", "Segoe UI", Tahoma, "Microsoft JhengHei", sans-serif; color: #222; background: #d6d9de;
+  display: flex; flex-direction: column; overflow: hidden; }
+button { font: inherit; cursor: pointer; }
+
+/* ---- 工具列：金屬漸層 ---- */
+.toolbar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; flex: none;
+  background: linear-gradient(#eceef1, #c9cdd3); border-bottom: 1px solid #8e939a; box-shadow: 0 1px 0 #fff inset; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: bold; font-size: 14px; color: #333; text-shadow: 0 1px 0 #fff; margin-right: 6px; }
+.brand .logo { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; color: #fff; font-size: 15px;
+  background: linear-gradient(#5aa4f0, #1f63c4); box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 1px 0 rgba(255,255,255,.5) inset; }
+.brand small { display: block; font-weight: normal; font-size: 10px; color: #666; }
+.tb { height: 28px; padding: 0 12px; border-radius: 5px; border: 1px solid #8a8f96; color: #222; text-shadow: 0 1px 0 rgba(255,255,255,.7);
+  background: linear-gradient(#fdfdfd, #dfe2e6); box-shadow: 0 1px 0 rgba(255,255,255,.8); display: inline-flex; align-items: center; gap: 5px; }
+.tb:active { background: linear-gradient(#cfd3d8, #e8eaed); }
+.tb.run { color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.4); border-color: #2c7a2c; font-weight: bold;
+  background: linear-gradient(#7fd35f, #3d9b2c 50%, #2f8a22 51%, #3c9c2d); }
+.tb.run:active { background: linear-gradient(#2f8a22, #5cbf45); }
+.sep { width: 1px; height: 24px; background: #9ea3aa; box-shadow: 1px 0 0 #f4f5f6; margin: 0 2px; }
+.projname { height: 26px; width: 120px; padding: 0 8px; border: 1px solid #8a8f96; border-radius: 4px; box-shadow: inset 0 1px 2px rgba(0,0,0,.2); font: inherit; }
+.seg { display: inline-flex; border: 1px solid #8a8f96; border-radius: 5px; overflow: hidden; }
+.seg button { height: 26px; padding: 0 11px; border: 0; background: linear-gradient(#fdfdfd, #dfe2e6); border-left: 1px solid #a5a9af; }
+.seg button:first-child { border-left: 0; }
+.seg button.on { color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.4); background: linear-gradient(#6c8fc4, #3d64a8); }
+.grow { flex: 1; }
+.toolbar a { color: #2b55a3; text-decoration: none; }
+
+/* ---- 三欄 ---- */
+.main { flex: 1; min-height: 0; display: grid; grid-template-columns: 190px minmax(0, 1fr) 400px; }
+.side { background: linear-gradient(90deg, #dde3ea, #d3dae3); border-right: 1px solid #9aa3ad; overflow-y: auto; padding: 8px 0; }
+.side h3 { margin: 10px 12px 4px; font-size: 11px; color: #707b88; text-transform: uppercase; text-shadow: 0 1px 0 #fff; letter-spacing: .5px; }
+.side .item { display: flex; align-items: center; gap: 8px; padding: 4px 14px; cursor: pointer; }
+.side .item:hover { background: rgba(255,255,255,.4); }
+.side .item.on { color: #fff; background: linear-gradient(#6d95d6, #3b69b8); text-shadow: 0 -1px 0 rgba(0,0,0,.3); }
+.side .item .ic { width: 18px; height: 18px; border-radius: 4px; display: grid; place-items: center; color: #fff; font-size: 11px; flex: none; }
+.side .item .del { margin-left: auto; opacity: .5; border: 0; background: none; color: inherit; padding: 0 2px; }
+.side .empty { padding: 2px 14px; color: #8a929c; font-style: italic; }
+.side .hint { margin: 14px 12px; padding: 8px; border: 1px solid #b6bec8; background: rgba(255,255,255,.5); border-radius: 4px; color: #555; font-size: 12px; line-height: 1.5; }
+
+.center { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: #fff; }
+.tabs { display: flex; background: linear-gradient(#dfe3e8, #c9ced5); border-bottom: 1px solid #9aa3ad; flex: none; }
+.tabs .tab { padding: 5px 14px; border-right: 1px solid #9aa3ad; background: #fff; font-family: Menlo, Consolas, monospace; font-size: 12px; margin-bottom: -1px; }
+.tabs .status { margin-left: auto; padding: 5px 12px; color: #555; }
+.editor { flex: 1; min-height: 0; display: flex; position: relative; }
+.gutter { width: 44px; padding: 8px 6px 8px 0; text-align: right; color: #999; background: #f4f5f7; border-right: 1px solid #e1e3e6;
+  font: 13px/19px Menlo, Monaco, Consolas, monospace; overflow: hidden; white-space: pre; user-select: none; }
+.gutter .err { color: #fff; background: #d33; border-radius: 3px; padding: 0 2px; }
+textarea.code { flex: 1; border: 0; outline: none; resize: none; padding: 8px 10px; font: 13px/19px Menlo, Monaco, Consolas, monospace;
+  color: #1d1d1d; tab-size: 2; white-space: pre; overflow: auto; background: #fff; }
+.console { height: 150px; flex: none; display: flex; flex-direction: column; border-top: 1px solid #9aa3ad; }
+.console .head { display: flex; align-items: center; padding: 3px 10px; background: linear-gradient(#eceef1, #d5d9de); border-bottom: 1px solid #b8bec6; font-weight: bold; color: #555; }
+.console .head button { margin-left: auto; border: 1px solid #9aa0a8; border-radius: 3px; background: #f6f7f8; font-size: 11px; }
+.log { flex: 1; overflow-y: auto; padding: 4px 10px; font: 12px/17px Menlo, Consolas, monospace; background: #fbfbfb; }
+.log div { white-space: pre-wrap; word-break: break-word; }
+.log .t { color: #999; }
+.log .lv-warn { color: #a66d00; }
+.log .lv-error, .log .lv-crash { color: #c62020; }
+.log .lv-sys { color: #2b55a3; }
+
+/* ---- 模擬器 ---- */
+.simwrap { background: radial-gradient(circle at 50% 30%, #8d96a3, #4b525d); border-left: 1px solid #555; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; overflow: hidden; min-height: 0; }
+.simcap { color: #e6e9ee; font-size: 12px; margin-top: 8px; text-shadow: 0 1px 1px #000; }
+.device { width: 360px; height: 680px; position: relative; flex: none; transform-origin: 50% 50%; }
+.screen { position: absolute; left: 20px; top: 100px; width: 320px; height: 480px; overflow: hidden; background: #000; display: flex; flex-direction: column; }
+.statusbar { height: 20px; flex: none; display: flex; align-items: center; padding: 0 6px; font: bold 12px "Helvetica Neue", Arial, sans-serif; position: relative; z-index: 3; }
+.statusbar .clock { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; }
+.statusbar .right { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.bars { display: inline-flex; align-items: flex-end; gap: 1px; height: 10px; margin-right: 3px; }
+.bars i { width: 3px; background: currentColor; }
+.batt { width: 22px; height: 10px; border: 1px solid currentColor; border-radius: 2px; position: relative; padding: 1px; }
+.batt::after { content: ""; position: absolute; right: -3px; top: 2px; width: 2px; height: 4px; background: currentColor; }
+.batt i { display: block; height: 100%; width: 80%; background: currentColor; }
+.viewport { flex: 1; position: relative; overflow: hidden; }
+.viewport iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.home { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.grid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 88px; padding: 14px 6px 0; align-content: start; }
+.app { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+.app .icon { width: 57px; height: 57px; display: grid; place-items: center; color: #fff; font-size: 28px; position: relative; overflow: hidden; }
+.app .name { margin-top: 5px; font: bold 11px "Helvetica Neue", Arial, sans-serif; color: #fff; max-width: 74px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.app:active .icon { filter: brightness(.7); }
+.dock { height: 92px; flex: none; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; padding: 0 6px; }
+.crashbox { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; }
+.crashbox .box { width: 84%; }
+.crashbox button { width: 100%; font: inherit; cursor: pointer; }
+
+/* ===== glossy 機身 ===== */
+.device.glossy { border-radius: 56px; background: linear-gradient(135deg, #3a3a3c, #111 40%, #1d1d1f); box-shadow: 0 0 0 3px #b9bcc0, 0 0 0 5px #6e7175, 0 18px 40px rgba(0,0,0,.6); }
+.device.glossy::before { content: ""; position: absolute; left: 150px; top: 52px; width: 60px; height: 6px; border-radius: 3px; background: #2a2a2c; box-shadow: inset 0 1px 2px #000; }
+.device.glossy::after { content: ""; position: absolute; left: 174px; top: 30px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(#3a4a66, #0a0a12); }
+.device.glossy .screen { border: 1px solid #000; }
+.device.glossy .hw { position: absolute; left: 148px; top: 598px; width: 64px; height: 64px; border-radius: 50%; border: 0;
+  background: radial-gradient(circle at 50% 35%, #2c2c2e, #0d0d0e); box-shadow: inset 0 1px 2px rgba(255,255,255,.15), 0 0 0 1px #000; }
+.device.glossy .hw::after { content: ""; position: absolute; left: 25px; top: 25px; width: 14px; height: 14px; border: 2px solid #6a6a6a; border-radius: 50%; }
+.device.glossy .hw-back, .device.glossy .hw-menu { display: none; }
+.device.glossy .statusbar { color: #fff; background: linear-gradient(#5a5a5a, #1a1a1a 50%, #000 51%, #111); }
+.device.glossy .home { background:
+  repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, rgba(0,0,0,.04) 2px 4px),
+  repeating-linear-gradient(-45deg, rgba(255,255,255,.03) 0 2px, rgba(0,0,0,.04) 2px 4px),
+  linear-gradient(#45505e, #2a313b); }
+.device.glossy .app .icon { border-radius: 12px; box-shadow: 0 2px 3px rgba(0,0,0,.6); }
+.device.glossy .app .icon::after { content: ""; position: absolute; left: -20%; right: -20%; top: -60%; height: 105%; border-radius: 50%;
+  background: linear-gradient(rgba(255,255,255,.65), rgba(255,255,255,.12)); }
+.device.glossy .app .name { text-shadow: 0 1px 2px #000; }
+.device.glossy .dock { background: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.12) 40%, rgba(0,0,0,.25));
+  border-top: 1px solid rgba(255,255,255,.5); box-shadow: 0 -1px 0 rgba(0,0,0,.3); }
+.device.glossy .dots { position: absolute; bottom: 98px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,.8); font-size: 9px; letter-spacing: 4px; }
+.device.glossy .crashbox { background: rgba(0,0,0,.3); }
+.device.glossy .crashbox .box { padding: 14px 12px 10px; border-radius: 10px; border: 2px solid rgba(255,255,255,.85); color: #fff; text-align: center;
+  font: 15px "Helvetica Neue", Arial; background: linear-gradient(rgba(55,80,140,.97), rgba(20,40,95,.97)); box-shadow: 0 4px 14px rgba(0,0,0,.6); }
+.device.glossy .crashbox b { display: block; font-size: 17px; margin-bottom: 6px; }
+.device.glossy .crashbox button { margin-top: 12px; height: 40px; border-radius: 6px; border: 1px solid #1a2a50; color: #fff; font-weight: bold;
+  background: linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.12) 50%, rgba(255,255,255,.05) 51%, rgba(255,255,255,.15)); }
+
+/* ===== holo 機身 ===== */
+.device.holo { border-radius: 26px; background: linear-gradient(#2b2d30, #141516); box-shadow: 0 0 0 2px #555a60, 0 18px 40px rgba(0,0,0,.6); }
+.device.holo::before { content: ""; position: absolute; left: 140px; top: 48px; width: 80px; height: 5px; border-radius: 3px; background: #0b0b0c; }
+.device.holo::after { content: "MYDROID"; position: absolute; left: 0; right: 0; top: 70px; text-align: center; color: #666; font: bold 10px Arial; letter-spacing: 3px; }
+.device.holo .hw, .device.holo .hw-back, .device.holo .hw-menu { position: absolute; top: 606px; width: 60px; height: 44px; border: 0; background: none;
+  color: #9aa0a6; font-size: 22px; }
+.device.holo .hw-back { left: 40px; }
+.device.holo .hw { left: 150px; }
+.device.holo .hw-menu { left: 260px; }
+.device.holo .hw::after { content: "⌂"; }
+.device.holo .statusbar { color: #33b5e5; background: #000; }
+.device.holo .statusbar .clock { text-align: right; padding-right: 8px; color: #ddd; font-weight: normal; }
+.device.holo .statusbar .right { margin-right: 44px; }
+.device.holo .home { background: radial-gradient(ellipse at 30% 20%, #1f4f6b, #071420 60%, #02060a); }
+.device.holo .app .icon { border-radius: 8px; box-shadow: 0 3px 5px rgba(0,0,0,.8); }
+.device.holo .app .name { font: 11px Roboto, Arial, sans-serif; text-shadow: 0 1px 2px #000; }
+.device.holo .dock { height: 80px; border-top: 1px solid rgba(51,181,229,.25); background: rgba(0,0,0,.35); }
+.device.holo .dots { display: none; }
+.device.holo .crashbox { background: rgba(0,0,0,.6); }
+.device.holo .crashbox .box { background: #282a2c; border-top: 2px solid #33b5e5; color: #e8e8e8; font: 15px Roboto, Arial; box-shadow: 0 2px 10px #000; }
+.device.holo .crashbox b { display: block; color: #33b5e5; font-size: 18px; font-weight: normal; padding: 14px 16px 10px; border-bottom: 1px solid #33b5e5; }
+.device.holo .crashbox span { display: block; padding: 14px 16px 18px; }
+.device.holo .crashbox button { height: 46px; border: 0; border-top: 1px solid #444; background: #282a2c; color: #eee; }
+
+/* ---- 說明視窗 ---- */
+.help { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; align-items: center; justify-content: center; z-index: 50; }
+.help.show { display: flex; }
+.help .panel { width: min(720px, 94vw); max-height: 86vh; overflow-y: auto; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.help .panel header { padding: 8px 14px; background: linear-gradient(#eceef1, #c9cdd3); border-bottom: 1px solid #8e939a; font-weight: bold; display: flex; }
+.help .panel header button { margin-left: auto; }
+.help .panel .body { padding: 6px 18px 16px; line-height: 1.6; }
+.help code, .help pre { font: 12px Menlo, Consolas, monospace; }
+.help pre { background: #f4f5f7; padding: 8px 10px; border: 1px solid #e1e3e6; border-radius: 4px; overflow-x: auto; }
+.help table { border-collapse: collapse; width: 100%; }
+.help td { border-bottom: 1px solid #eee; padding: 4px 6px; vertical-align: top; }
+.help td:first-child { white-space: nowrap; font-family: Menlo, Consolas, monospace; font-size: 12px; color: #2b55a3; }
+
+@media (max-width: 1100px) {
+  body { overflow: auto; }
+  .main { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .side { display: none; }
+  .center { height: 70vh; }
+  .simwrap { padding: 20px 0; }
+  .toolbar { flex-wrap: wrap; }
+}

@@ -1,3 +1,4 @@
+#include "stats.h"
 #include "mm.h"
 #include "string.h"
 #include "panic.h"
@@ -62,6 +63,7 @@ uint64_t pmm_alloc(void) {
     for (uint64_t n = 0; n < max_pages; n++) {
         uint64_t i = (next_hint + n) % max_pages;
         if (!test_bit(i)) {
+            kstats.pages_alloc++;
             set_bit(i);
             used_pages++;
             next_hint = i + 1;
@@ -82,6 +84,7 @@ void pmm_free(uint64_t phys) {
     if (i >= max_pages || !test_bit(i)) panic("PMM: bad free %p", (void *)phys);
     clear_bit(i);
     used_pages--;
+    kstats.pages_free++;
 }
 
 uint64_t pmm_total_pages(void) { return total_pages; }

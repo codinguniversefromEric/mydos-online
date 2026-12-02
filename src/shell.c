@@ -8,6 +8,7 @@
 #include "string.h"
 #include "timer.h"
 #include "version.h"
+#include "stats.h"
 #include "process.h"
 #include "serial.h"
 
@@ -492,6 +493,8 @@ void shell_run(void) {
     for (;;) {
         kprintf("C:%s>", shell_cwd);
         read_line(line, LINE_MAX);
+        stats_begin();
         shell_execute(line);
+        stats_end(line, shell_errorlevel);    // 網頁版「解說」視窗用：這個指令讓 OS 做了多少事
     }
 }

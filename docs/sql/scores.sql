@@ -5,15 +5,17 @@
 --    SNAKE：場地 24×16 = 384 格，每個水果 10 分，最多 3840
 --    2048：理論最高大約 390 萬；BLOCKS：給 1000 萬的寬鬆上限
 --    CODEWORD：第 1 次就猜中是 1200，之後每多一次少 100
+--    DEFRAG：10 關全滿分大約 10700
 create table public.scores (
   id         bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
-  game       text not null check (game in ('SNAKE', 'BLOCKS', '2048', 'CODEWORD')),
+  game       text not null check (game in ('SNAKE', 'BLOCKS', '2048', 'CODEWORD', 'DEFRAG')),
   name       text not null check (char_length(name) between 1 and 16 and name !~ '[[:cntrl:]]'),
   score      integer not null check (
                score > 0 and score <= case game when 'SNAKE' then 3840
                                                 when '2048'  then 4000000
                                                 when 'CODEWORD' then 1200
+                                                when 'DEFRAG'   then 12000
                                                 else 10000000 end)
 );
 create index scores_game_score on public.scores (game, score desc);

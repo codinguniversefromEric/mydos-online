@@ -10,6 +10,7 @@
 #include "mm.h"
 #include "string.h"
 #include "serial.h"
+#include "stats.h"
 
 // =====================================================================
 //  系統呼叫：程式執行 int 0x80，CPU 切到 ring 0 跳進 syscall_entry。
@@ -174,6 +175,10 @@ static int64_t sys_readline(char *buf, uint64_t max) {
 void syscall_dispatch(struct regs *r) {
     uint64_t a = r->rdi, b = r->rsi, c = r->rdx;
     int64_t ret = 0;
+    kstats.syscalls++;
+    if (r->rax >= SYS_OPEN && r->rax <= SYS_DELETE) kstats.sys_file++;
+    else if (r->rax == SYS_PUTS || (r->rax >= SYS_CLS && r->rax <= SYS_GOTO)) kstats.sys_screen++;
+    else if (r->rax >= SYS_GETKEY && r->rax <= SYS_READLINE) kstats.sys_key++;
     switch (r->rax) {
     case SYS_EXIT:
         close_all();

@@ -1,10 +1,10 @@
-# MYDOS Tutorial: Games — SNAKE, BLOCKS, MINES, 2048, CODEWORD
+# MYDOS Tutorial: Games — SNAKE, BLOCKS, MINES, 2048, CODEWORD, DEFRAG
 
 [中文](../games-tutorial.md) | **English**
 
 ## Goal and result
 
-Five games, all ordinary programs in `C:\BIN`, running in ring 3 and using only milestone 7's system calls. They work on both the web and local versions.
+Six games, all ordinary programs in `C:\BIN`, running in ring 3 and using only milestone 7's system calls. They work on both the web and local versions.
 
 | Command | Game | Controls |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ Five games, all ordinary programs in `C:\BIN`, running in ring 3 and using only 
 | `MINES` | Minesweeper; `MINES 2` is 16×16 | Arrows, Space opens, F flags |
 | `2048` | Slide and merge numbers | Arrows/WASD, R restarts |
 | `CODEWORD` | Guess a 6-letter computer word; each try only tells you how many HIT/NEAR | Letters, Backspace, Enter, Esc quits |
+| `DEFRAG` | A MYDOS original: reassemble scattered files into unbroken runs within a move limit, 10 levels | Arrows, Space picks up/puts down, U undo, R restart |
 | `GAMES` | Lists all games (a batch file) | |
 
 Every game quits with Q or Esc (CODEWORD only with Esc, since Q is a letter), and R plays again after a game ends.
@@ -113,6 +114,22 @@ for (i = 0; i < 26; i++) common += min(ca[i], cg[i]);
 
 **Why not make it Wordle?** The New York Times actively sends takedown notices over Wordle's name and look (the 5×6 grid, green/yellow/gray tiles). CODEWORD uses 6 letters and 12 tries, gives counts rather than positions, has a blue-and-white DOS EDIT look, and draws from its own list of 124 computer words — it plays as a completely different deduction game.
 
+## DEFRAG: a game of our own
+
+It's inspired by watching the old Windows disk defragmenter run all night, except this time you do the work. The screen is a 16×10 cluster map, and the same letter means blocks of the same file. The goal is to make every file **one unbroken run** (in disk order, left to right, wrapping to the next row counts), with no free cluster, bad sector or other file in between. Each block moved to a free cluster costs one move.
+
+**How is every level guaranteed solvable?** No solver needed — the puzzle is built backwards:
+
+1. Lay out an already-defragmented disk (each file one run, placed randomly).
+2. Scramble it with k random moves: each move takes a file block and puts it on a free cluster.
+3. Doing those k moves in reverse always restores the original, so a solution within k moves always exists. The move limit is k + 2, leaving a little room for mistakes.
+
+Why can't the reversal get stuck? After step i moves a block from p to q, p is free. Even if a later step puts something else into p, undoing in reverse order removes that first, so p is always free by the time step i is undone.
+
+**Checking for a single run** takes one line: find the file's leftmost and rightmost positions; `rightmost - leftmost + 1 == number of blocks` means nothing sits in between.
+
+**Undo (U)** keeps a small array of "from where, to where" for every move, and gives the move back when undone. Later levels have more files (up to 7), heavier scrambling (k up to 24) and more bad sectors (up to 6).
+
 ## Cursor trails on the local version
 
 Making the games uncovered a long-hidden problem: on the local QEMU screen, small underline trails appeared next to colored blocks.
@@ -128,4 +145,5 @@ The fix in `term.c`: **save the pixels under the cursor before drawing it, and r
 - [ ] MINES: add `MINES 3` expert (30×16, 99 mines); check that it fits on the screen first
 - [ ] 2048: save the best score to a file, like SNAKE does
 - [ ] CODEWORD: add a "hard mode" where only words from the list are accepted
-- [ ] Advanced: make an original MYDOS game, such as an OS-themed DEFRAG (see `highscores-tutorial.md` for how the online board works)
+- [ ] DEFRAG: add a hard mode where each file's blocks must also be in order (A1 A2 A3…)
+- [ ] Advanced: make another OS-themed original, such as IRQ STORM, where you dispatch interrupts before the queue overflows

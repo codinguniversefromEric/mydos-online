@@ -71,6 +71,10 @@ make serve-web                          # 本機預覽：http://localhost:8000
 
 網頁會依瀏覽器語言顯示中文或英文，工作列上的 **EN / 中** 按鈕可以切換。
 
+### App Studio 2010
+
+網站上的 [App Studio](https://codinguniversefromeric.github.io/mydos-online/studio/) 是一個復古的手機 app 開發工具：寫 JavaScript、按 Run，就在 Glossy 或 Holo 風格的手機模擬器裡執行，還有公有領域名曲的 8-bit 音樂。見 [教學](docs/studio-tutorial.md)。
+
 ### 線上留言簿
 
 網頁版的訪客可以在 MYDOS 裡打 `SIGN` 留言，所有人用 `GUESTBOOK` 或桌面的「留言簿」都看得到。需要一個免費的 Supabase 資料庫，設定方式見 [留言簿教學](docs/guestbook-setup.md)。沒設定也能正常使用，只是留言只存在自己的分頁裡。
@@ -87,6 +91,7 @@ BLOCKS                  落下積木
 MINES                   踩地雷（MINES 2 是 16×16 中級）
 2048                    數字合併
 CODEWORD                猜 6 個字母的電腦單字（HIT／NEAR 推理）
+DEFRAG                  MYDOS 原創：磁碟重組益智遊戲
 SCORES                  線上排行榜（網頁版）
 GUESS                   猜數字
 LIFE                    生命遊戲動畫，按任意鍵結束
@@ -112,7 +117,7 @@ src/                核心
   shell.c cmd_fs.c batch.c  命令列
 user/               使用者程式
   lib/              迷你 C 函式庫
-  programs/         遊戲 SNAKE BLOCKS MINES 2048 CODEWORD，以及 HELLO GUESS WC UPPER LIFE CRASH
+  programs/         遊戲 SNAKE BLOCKS MINES 2048 CODEWORD DEFRAG，以及 HELLO GUESS WC UPPER LIFE CRASH
 disk/               C 槽的初始內容（AUTOEXEC.BAT、README.TXT…）
 web/                網頁版（index.html、QEMU Wasm 載入腳本）
 tools/              下載 QEMU Wasm、發佈到 GitHub Pages 的腳本
@@ -134,6 +139,8 @@ docs/               每個里程碑的教學；docs/en/ 是英文版
 | [網頁版](docs/web-tutorial.md) | v1.0 | 序列埠鍵盤、ANSI 跳脫碼、QEMU Wasm、GitHub Pages |
 | [遊戲](docs/games-tutorial.md) | v1.0 | 遊戲迴圈、非阻塞輸入、只重畫變動的格子、方塊位元遮罩、展開演算法 |
 | [留言簿](docs/guestbook-setup.md) | v1.0 | OSC 跳脫序列、就地修改磁碟映像、Supabase 與 Row Level Security |
+| [解說視窗](docs/explain-tutorial.md) | v1.0 | 核心計數器、每個指令經過哪幾層、用真實數字學 OS |
+| [App Studio 2010](docs/studio-tutorial.md) | v1.0 | sandbox iframe、postMessage、Web Audio 晶片音樂、2010 年代手機介面 |
 | [排行榜](docs/highscores-tutorial.md) | v1.0 | 新的系統呼叫、核心過濾使用者輸入、資料庫 check 限制、誠實面對防作弊 |
 
 每個里程碑都是一個 git commit，可以用 `git log` 和 `git show` 看每一步改了什麼。

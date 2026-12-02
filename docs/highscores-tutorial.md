@@ -4,7 +4,7 @@
 
 ## 目標與成果
 
-SNAKE、BLOCKS、2048、CODEWORD 玩完後，輸入名字就能登上所有訪客共用的排行榜：
+SNAKE、BLOCKS、2048、CODEWORD、DEFRAG 玩完後，輸入名字就能登上所有訪客共用的排行榜：
 
 ```text
 Thanks for playing 2048! Score 3120, best 3120.
@@ -57,7 +57,7 @@ SNAKE
 
 | 防護 | 做法 |
 | --- | --- |
-| 不可能的分數 | 資料表 check：SNAKE 最多 3840（24×16 格，每個水果 10 分）、2048 最多 400 萬、BLOCKS 最多 1000 萬、CODEWORD 最多 1200（第 1 次就猜中） |
+| 不可能的分數 | 資料表 check：SNAKE 最多 3840（24×16 格，每個水果 10 分）、2048 最多 400 萬、BLOCKS 最多 1000 萬、CODEWORD 最多 1200（第 1 次就猜中）、DEFRAG 最多 12000 |
 | 亂塞欄位 | 欄位權限只開 `game`、`name`、`score`；時間由資料庫決定；不能改、不能刪 |
 | 名字夾帶跳脫碼或 HTML | 核心先過濾一次；寫進 `SCORES.TXT` 只留 ASCII；網頁視窗用 `textContent` |
 | 洗版 | 全站每分鐘最多 30 筆；網頁端每 10 秒最多送一次 |
@@ -66,7 +66,7 @@ SNAKE
 
 ## 設定
 
-在 Supabase 的 **SQL Editor** 貼上 `docs/sql/scores.sql` 按 **Run**。跟留言簿共用同一個專案和同一份 `guestbook-config.js`，不用改任何設定。
+在 Supabase 的 **SQL Editor** 貼上 `docs/sql/scores.sql` 按 **Run**。已經跑過舊版的人，改跑 `docs/sql/scores-add-defrag.sql`，讓排行榜接受 DEFRAG。跟留言簿共用同一個專案和同一份 `guestbook-config.js`，不用改任何設定。
 
 ## 練習題
 

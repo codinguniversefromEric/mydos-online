@@ -1,3 +1,4 @@
+#include "stats.h"
 #include "process.h"
 #include "gdt.h"
 #include "mm.h"
@@ -192,6 +193,7 @@ static uint64_t push_args(const char *prog, const char *args, uint64_t *argc_out
 int process_running(void) { return running; }
 
 int process_run(const char *path, const char *args) {
+    kstats.programs++;
     void *file;
     uint32_t size;
     int r = fs_read_file(path, &file, &size);
@@ -228,6 +230,7 @@ void process_exit(int code) {
 }
 
 void process_fault(int vec, const char *name, uint64_t err, struct int_frame *f) {
+    kstats.faults++;
     kprintf("\n%s in program at %p (exception %d", name, (void *)f->rip, vec);
     if (vec == 14) {
         uint64_t cr2;

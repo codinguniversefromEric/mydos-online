@@ -3,6 +3,7 @@
 #include "pic.h"
 #include "panic.h"
 #include "process.h"
+#include "stats.h"
 
 static irq_handler_t handlers[16];
 
@@ -10,6 +11,8 @@ static irq_handler_t handlers[16];
 // 忘了 EOI 的話，PIC 不會再送下一個中斷，鍵盤就只會動一次。
 static void irq_dispatch(uint8_t irq, struct int_frame *f) {
     if (pic_is_spurious(irq)) return;
+    if (irq == 0) kstats.irq_timer++;
+    else if (irq == 1) kstats.irq_kbd++;
     if (handlers[irq]) handlers[irq]();
     pic_eoi(irq);
     // 中斷打斷的是使用者程式、而且按過 Ctrl+C：EOI 送完了，可以安全地結束程式

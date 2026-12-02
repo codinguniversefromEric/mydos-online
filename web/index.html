@@ -114,8 +114,40 @@
   .gb-tip { padding: 6px 4px 2px; font-size: 12px; }
   .gb-tip kbd { display: inline-block; padding: 0 5px; font: 12px Tahoma, sans-serif; background: var(--gray); cursor: pointer;
     border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); }
+  /* ---- 解說（OS 視覺化） ---- */
+  #explain { width: 400px; }
+  #ex-body { background: #fff; padding: 8px 10px; height: min(70vh, 600px); overflow-y: auto; font-size: 13px; line-height: 1.5; }
+  .window.max #ex-body { flex: 1; height: auto; }
+  .ex-empty { color: #555; }
+  .ex-cmd { font: bold 14px Consolas, "Courier New", monospace; background: #000; color: #c0c0c0; padding: 4px 8px; margin-bottom: 8px; }
+  .ex-stack { display: flex; flex-direction: column; gap: 3px; }
+  .ex-layer { position: relative; display: grid; grid-template-columns: 1fr auto; padding: 4px 8px; border: 1px solid #c8c8c8;
+    background: #f2f2f2; color: #999; transition: background .25s, color .25s, border-color .25s; }
+  .ex-layer b { font-size: 13px; }
+  .ex-layer small { grid-column: 1; font: 11px Consolas, monospace; }
+  .ex-layer .ex-badge { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; font-size: 12px; font-weight: bold; max-width: 190px; }
+  .ex-layer.on { color: #000; border-color: #000080; background: #e8f0ff; }
+  .ex-layer.on.ex-you, .ex-layer.on.ex-shell { background: #fff7d6; border-color: #a07800; }
+  .ex-layer.on.ex-prog { background: #e3f7e3; border-color: #207020; }
+  .ex-layer.on.ex-sys { background: #ffe6e6; border-color: #a02020; }
+  .ex-layer.on.ex-hw { background: #e6e6e6; border-color: #404040; }
+  .ex-layer + .ex-layer::before { content: "▼"; position: absolute; left: 50%; top: -10px; font-size: 8px; color: #bbb; transform: translateX(-50%); }
+  .ex-layer.on + .ex-layer.on::before { color: #000080; }
+  .ex-text { margin: 10px 0 6px; }
+  .ex-note { margin: 0 0 6px; color: #555; }
+  .ex-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; }
+  .ex-links a { color: #000080; }
+  .ex-next { margin-top: 8px; font-size: 12px; }
+  .ex-next kbd { display: inline-block; padding: 0 5px; font: 12px Tahoma, sans-serif; background: var(--gray); cursor: pointer;
+    border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); }
+  .explainico { background: #fff !important; border-color: #000 !important; display: grid !important; place-items: center; font: bold 16px Georgia, serif; color: #000080; }
+  .explainico::before { display: none; }
+  .startmenu .explainico, .task .explainico, .titlebar .explainico { font-size: 11px; }
+  @keyframes flash { 0%, 100% { background: var(--gray); } 50% { background: #ffff80; } }
+  .task.flash { animation: flash .5s 3; }
+
   /* ---- 排行榜 ---- */
-  #highscores { width: 340px; }
+  #highscores { width: 400px; }
   .hs-tabs { display: flex; gap: 2px; padding: 4px 2px 0; }
   .hs-tabs button { font: inherit; padding: 2px 10px; background: var(--gray); cursor: pointer; border: 2px solid;
     border-color: var(--hi) var(--lo) var(--gray) var(--hi); margin-bottom: -2px; }
@@ -130,6 +162,10 @@
   .window.max #hs-list { flex: 1; height: auto; }
   .trophy { background: #ffd75e !important; border-color: #7a4b00 !important; border-radius: 0 0 6px 6px; }
   .trophy::before { display: none; }
+  .studio { background: linear-gradient(#5aa4f0, #1f63c4) !important; border-color: #0d3d80 !important; border-radius: 6px; color: #fff;
+    display: grid !important; place-items: center; font-size: 18px; }
+  .studio::before { display: none; }
+  .startmenu .studio, .task .studio { font-size: 10px; }
   .book { background: #ffd75e !important; border-color: #000 !important; }
   .book::before { background: #7a4b00 !important; box-shadow: none !important; top: 0 !important; bottom: 0; left: 22% !important; right: auto !important; width: 2px; height: auto !important; }
 
@@ -166,7 +202,7 @@
   @media (max-width: 640px) {
     .icons { display: none; }
     .task { width: auto; flex: 1; }
-    #readme, #guestbook, #highscores { width: calc(100vw - 16px); }
+    #readme, #guestbook, #highscores, #explain { width: calc(100vw - 16px); }
   }
 </style>
 </head>
@@ -180,9 +216,15 @@
     <button class="icon" type="button" data-open="guestbook">
       <span class="glyph book" aria-hidden="true"></span><span class="label" data-en="Guestbook">留言簿</span>
     </button>
+    <button class="icon" type="button" data-open="explain">
+      <span class="glyph explainico" aria-hidden="true">?</span><span class="label" data-en="Explain">解說</span>
+    </button>
     <button class="icon" type="button" data-open="highscores">
       <span class="glyph trophy" aria-hidden="true"></span><span class="label" data-en="High Scores">排行榜</span>
     </button>
+    <a class="icon" href="studio/" target="_blank" rel="noopener">
+      <span class="glyph studio" aria-hidden="true">▲</span><span class="label" data-en="App Studio&lt;br&gt;2010">App Studio<br>2010</span>
+    </a>
     <a class="icon" href="https://github.com/codinguniversefromEric/mydos-online" target="_blank" rel="noopener">
       <img src="favicon.svg" alt=""><span class="label" data-en="Source&lt;br&gt;(GitHub)">原始碼<br>(GitHub)</span>
     </a>
@@ -227,7 +269,9 @@
         <kbd data-cmd="MEM">MEM</kbd> <kbd data-cmd="TIME">TIME</kbd> <kbd data-cmd="SIGN">SIGN</kbd></p>
       <p><span data-en="Games (arrow keys, Q quits; Esc in CODEWORD):">遊戲（方向鍵操作，Q 離開）：</span><br>
         <kbd data-cmd="SNAKE">SNAKE</kbd> <kbd data-cmd="BLOCKS">BLOCKS</kbd> <kbd data-cmd="MINES">MINES</kbd>
-        <kbd data-cmd="2048">2048</kbd> <kbd data-cmd="CODEWORD">CODEWORD</kbd> <kbd data-cmd="GAMES">GAMES</kbd> <kbd data-cmd="SCORES">SCORES</kbd><br><span data-en="Type your name when a game ends to get on the shared High Scores.">玩完輸入名字就能登上所有人共用的「排行榜」。</span></p>
+        <kbd data-cmd="2048">2048</kbd> <kbd data-cmd="CODEWORD">CODEWORD</kbd> <kbd data-cmd="DEFRAG">DEFRAG</kbd> <kbd data-cmd="GAMES">GAMES</kbd> <kbd data-cmd="SCORES">SCORES</kbd><br><span data-en="Type your name when a game ends to get on the shared High Scores.">玩完輸入名字就能登上所有人共用的「排行榜」。</span></p>
+      <p data-en="Open &lt;b&gt;Explain&lt;/b&gt; on the desktop: after every command it shows which layers of the OS were used, with real counts (system calls, disk sectors, memory pages) and an explanation.">打開桌面上的「<b>解說</b>」：每打一個指令，它會畫出這個指令經過了 OS 的哪幾層，附上真的計數（系統呼叫、磁區、記憶體頁）和說明。</p>
+      <p data-en="New: &lt;a href=&quot;studio/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;App Studio 2010&lt;/a&gt; — write a phone app like it's 2010, in a glossy or holo phone emulator.">新玩具：<a href="studio/" target="_blank" rel="noopener">App Studio 2010</a>，像 2010 年代一樣寫手機 App，在 Glossy 或 Holo 風格的手機模擬器裡執行。</p>
       <p data-en="Type &lt;code&gt;SIGN&lt;/code&gt; to leave your name and a message in the online guestbook. Everyone who boots MYDOS can read it (the Guestbook on the desktop).">輸入 <code>SIGN</code> 在線上留言簿留下你的名字和一句話，每個來開機的人都看得到（桌面上的「留言簿」）。</p>
       <p data-en="&lt;kbd&gt;↑&lt;/kbd&gt; &lt;kbd&gt;↓&lt;/kbd&gt; recall earlier commands; &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;C&lt;/kbd&gt; stops a program; &lt;code&gt;COPY CON NOTE.TXT&lt;/code&gt; lets you type a file, end with &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Z&lt;/kbd&gt; then &lt;kbd&gt;Enter&lt;/kbd&gt;."><kbd>↑</kbd> <kbd>↓</kbd> 叫回之前的指令；<kbd>Ctrl</kbd>+<kbd>C</kbd> 結束程式；<code>COPY CON NOTE.TXT</code> 打字存檔，<kbd>Ctrl</kbd>+<kbd>Z</kbd> 再 <kbd>Enter</kbd> 結束。</p>
       <p class="muted" data-en="FAT16 disk · batch files and AUTOEXEC.BAT · programs run protected in ring 3 · blue crash screen (PANIC). Changes to drive C: live only in this tab; reloading reboots. Best in desktop Chrome or Edge.&lt;br&gt;MYDOS is released under the MIT license; the virtual machine is QEMU (GPL-2.0) and the bootloader is Limine (BSD-2). &lt;a href=&quot;THIRD_PARTY_NOTICES.txt&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Licenses and source links&lt;/a&gt;">FAT16 硬碟 · 批次檔與 AUTOEXEC.BAT · 程式在 ring 3 受保護執行 · 藍色當機畫面（PANIC）。C 槽的變更只存在這個分頁；重新整理就會重開機。建議使用電腦版 Chrome 或 Edge。<br>MYDOS 以 MIT 授權釋出；虛擬機是 QEMU（GPL-2.0），開機程式是 Limine（BSD-2）。<a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">授權與原始碼連結</a></p>
@@ -245,6 +289,16 @@
     <div id="gb-list" class="sunken">Loading… 載入中…</div>
     <div class="gb-tip" data-en="Want to sign? Type &lt;kbd data-cmd=&quot;SIGN&quot;&gt;SIGN&lt;/kbd&gt; in MYDOS. Messages show up here for every visitor. Inside MYDOS, &lt;kbd data-cmd=&quot;GUESTBOOK&quot;&gt;GUESTBOOK&lt;/kbd&gt; reads them too (ASCII only).&lt;br&gt;&lt;b&gt;Please do not post phone numbers, addresses, e-mail or other personal info;&lt;/b&gt; rude or spam messages get deleted. To remove your own message, tell us on &lt;a href=&quot;https://github.com/codinguniversefromEric/mydos-online/issues&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub Issues&lt;/a&gt;.">想留言？在 MYDOS 裡輸入 <kbd data-cmd="SIGN">SIGN</kbd>，留言會出現在這裡，所有訪客都看得到。MYDOS 裡用 <kbd data-cmd="GUESTBOOK">GUESTBOOK</kbd> 也能讀（只顯示英文）。<br><b>請勿留下電話、地址、Email 等個人資料；</b>不當或廣告留言會被刪除。想刪掉自己的留言，請到 <a href="https://github.com/codinguniversefromEric/mydos-online/issues" target="_blank" rel="noopener">GitHub Issues</a> 告訴我們。</div>
   </section>
+  <section class="window raised hidden" id="explain" aria-label="解說">
+    <div class="titlebar">
+      <span class="glyph explainico" aria-hidden="true">?</span>
+      <span class="name" data-en="EXPLAIN - inside MYDOS">EXPLAIN - 指令在 OS 裡做了什麼</span>
+      <button type="button" class="raised" data-min="explain" title="Minimize">_</button>
+      <button type="button" class="raised" title="Maximize" data-max="explain">□</button>
+      <button type="button" class="raised" data-min="explain" title="Close">×</button>
+    </div>
+    <div id="ex-body" class="sunken"></div>
+  </section>
   <section class="window raised hidden" id="highscores" aria-label="排行榜">
     <div class="titlebar">
       <span class="glyph trophy" aria-hidden="true"></span>
@@ -253,9 +307,9 @@
       <button type="button" class="raised" title="Maximize" data-max="highscores">□</button>
       <button type="button" class="raised" data-min="highscores" title="Close">×</button>
     </div>
-    <div class="hs-tabs"><button type="button" data-game="SNAKE" class="on">SNAKE</button><button type="button" data-game="BLOCKS">BLOCKS</button><button type="button" data-game="2048">2048</button><button type="button" data-game="CODEWORD">CODEWORD</button></div>
+    <div class="hs-tabs"><button type="button" data-game="SNAKE" class="on">SNAKE</button><button type="button" data-game="BLOCKS">BLOCKS</button><button type="button" data-game="2048">2048</button><button type="button" data-game="CODEWORD">CODEWORD</button><button type="button" data-game="DEFRAG">DEFRAG</button></div>
     <div id="hs-list" class="sunken">Loading… 載入中…</div>
-    <div class="gb-tip" data-en="Finish &lt;kbd data-cmd=&quot;SNAKE&quot;&gt;SNAKE&lt;/kbd&gt; &lt;kbd data-cmd=&quot;BLOCKS&quot;&gt;BLOCKS&lt;/kbd&gt; &lt;kbd data-cmd=&quot;2048&quot;&gt;2048&lt;/kbd&gt; &lt;kbd data-cmd=&quot;CODEWORD&quot;&gt;CODEWORD&lt;/kbd&gt; and type your name to get listed. In MYDOS, &lt;kbd data-cmd=&quot;SCORES&quot;&gt;SCORES&lt;/kbd&gt; shows the board as of boot time. Please do not use your real personal info as a name.">玩完 <kbd data-cmd="SNAKE">SNAKE</kbd> <kbd data-cmd="BLOCKS">BLOCKS</kbd> <kbd data-cmd="2048">2048</kbd> <kbd data-cmd="CODEWORD">CODEWORD</kbd> 輸入名字就會上榜。MYDOS 裡打 <kbd data-cmd="SCORES">SCORES</kbd> 也看得到（開機時的排名）。名字請勿用真實個資。</div>
+    <div class="gb-tip" data-en="Finish &lt;kbd data-cmd=&quot;SNAKE&quot;&gt;SNAKE&lt;/kbd&gt; &lt;kbd data-cmd=&quot;BLOCKS&quot;&gt;BLOCKS&lt;/kbd&gt; &lt;kbd data-cmd=&quot;2048&quot;&gt;2048&lt;/kbd&gt; &lt;kbd data-cmd=&quot;CODEWORD&quot;&gt;CODEWORD&lt;/kbd&gt; &lt;kbd data-cmd=&quot;DEFRAG&quot;&gt;DEFRAG&lt;/kbd&gt; and type your name to get listed. In MYDOS, &lt;kbd data-cmd=&quot;SCORES&quot;&gt;SCORES&lt;/kbd&gt; shows the board as of boot time. Please do not use your real personal info as a name.">玩完 <kbd data-cmd="SNAKE">SNAKE</kbd> <kbd data-cmd="BLOCKS">BLOCKS</kbd> <kbd data-cmd="2048">2048</kbd> <kbd data-cmd="CODEWORD">CODEWORD</kbd> <kbd data-cmd="DEFRAG">DEFRAG</kbd> 輸入名字就會上榜。MYDOS 裡打 <kbd data-cmd="SCORES">SCORES</kbd> 也看得到（開機時的排名）。名字請勿用真實個資。</div>
   </section>
 </main>
 
@@ -264,7 +318,9 @@
   <ul>
     <li><button type="button" data-open="readme"><span class="glyph" aria-hidden="true"></span>README.TXT</button></li>
     <li><button type="button" data-open="guestbook"><span class="glyph book" aria-hidden="true"></span><span data-en="Guestbook">留言簿</span></button></li>
+    <li><button type="button" data-open="explain"><span class="glyph explainico" aria-hidden="true">?</span><span data-en="Explain (see inside the OS)">解說（看 OS 裡面）</span></button></li>
     <li><button type="button" data-open="highscores"><span class="glyph trophy" aria-hidden="true"></span><span data-en="High Scores">排行榜</span></button></li>
+    <li><a href="studio/" target="_blank" rel="noopener"><span class="glyph studio" aria-hidden="true">▲</span><span data-en="App Studio 2010 (phone apps)">App Studio 2010（寫手機 App）</span></a></li>
     <li><a href="https://github.com/codinguniversefromEric/mydos-online" target="_blank" rel="noopener"><img src="favicon.svg" alt=""><span data-en="Source code (GitHub)">原始碼（GitHub）</span></a></li>
     <li><a href="https://github.com/codinguniversefromEric/mydos-online/tree/main/docs" data-href-en="https://github.com/codinguniversefromEric/mydos-online/tree/main/docs/en" target="_blank" rel="noopener"><span class="glyph" aria-hidden="true"></span><span data-en="Tutorials">教學文件</span></a></li>
     <li><a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener"><span class="glyph" aria-hidden="true"></span><span data-en="Licenses &amp; notices">授權與第三方聲明</span></a></li>
@@ -278,6 +334,7 @@
   <button type="button" class="task raised on" data-task="mydos"><img src="favicon.svg" alt=""><span class="t">MYDOS Prompt</span></button>
   <button type="button" class="task raised" data-task="readme"><span class="glyph" aria-hidden="true"></span><span class="t">README.TXT</span></button>
   <button type="button" class="task raised" data-task="guestbook"><span class="glyph book" aria-hidden="true"></span><span class="t" data-en="Guestbook">留言簿</span></button>
+  <button type="button" class="task raised" data-task="explain"><span class="glyph explainico" aria-hidden="true">?</span><span class="t" data-en="Explain">解說</span></button>
   <button type="button" class="task raised" data-task="highscores"><span class="glyph trophy" aria-hidden="true"></span><span class="t" data-en="High Scores">排行榜</span></button>
   <button type="button" class="lang raised" id="langbtn" title="中文 / English">EN</button>
   <div class="tray sunken" id="clock">--:--</div>
@@ -287,11 +344,13 @@
 <script src="coi-serviceworker.js"></script>
 <script src="vendor/xterm.js"></script>
 <script src="vendor/xterm-pty.js"></script>
-<script src="i18n.js"></script>
-<script src="guestbook-config.js"></script>
-<script src="guestbook.js"></script>
-<script src="scores.js"></script>
-<script src="mydos-boot.js"></script>
+<!-- ?v=__BUILD__：部署時換成 commit 編號，瀏覽器就不會拿快取裡的舊檔 -->
+<script src="i18n.js?v=__BUILD__"></script>
+<script src="guestbook-config.js?v=__BUILD__"></script>
+<script src="guestbook.js?v=__BUILD__"></script>
+<script src="scores.js?v=__BUILD__"></script>
+<script src="explain.js?v=__BUILD__"></script>
+<script src="mydos-boot.js?v=__BUILD__"></script>
 <script src="qemu/load-rom.js"></script>
 <script>
   // ===== 工作列時鐘 =====
@@ -314,7 +373,7 @@
   }
   function showWin(id) {
     const w = win(id);
-    if (!w.dataset.placed && (id === 'guestbook' || id === 'highscores')) {   // 第一次打開：放在畫面右邊
+    if (!w.dataset.placed && (id === 'guestbook' || id === 'highscores' || id === 'explain')) {   // 第一次打開：放在畫面右邊
       w.classList.remove('hidden');
       w.style.left = Math.max(0, desk.clientWidth - w.offsetWidth - 24) + 'px';
       w.style.top = '24px';
@@ -496,6 +555,7 @@
 
     // SIGN：MYDOS 從序列埠送出「ESC ] 7777 ; SIGN ; 名字 ; 留言 BEL」，在這裡攔截並存進線上留言簿
     term.parser.registerOscHandler(7777, (data) => {
+      if (data.startsWith('STAT;')) { Explain.show(data); return true; }   // 解說視窗：這個指令讓 OS 做了多少事
       if (data.startsWith('SCORE;')) {
         const [game, name, score] = data.slice(6).split(';');
         Scores.submit(game, name, score).then((res) => {

@@ -16,6 +16,8 @@ MYDOS 本身以 MIT 授權釋出（見 `LICENSE`）。MYDOS 的映像檔、網�
 
 QEMU 與 SeaBIOS 沒有被修改，網頁版直接載入上面 commit 的預編檔案。執行檔回報的版本是 `QEMU emulator version 8.2.0`；映像在 2025-08-28 建置，當時 qemu-wasm 的 `master` 就是上面那個 commit（之後到 2025-09 只改過文件）。依 GPL/LGPL，對應的完整原始碼可以從上列連結取得；如果連結失效，可以在 GitHub 開 issue 索取，我們會提供同版本的原始碼。
 
+App Studio（`web/studio/`）的手機外觀全部由 MYDOS 用 CSS 繪製，沒有使用任何作業系統廠商的圖示、字型或商標。內建歌曲都是 1929 年以前創作、已屬公有領域的曲子，記譜與 8-bit 編曲由 MYDOS 製作，沒有使用任何錄音。
+
 遊戲 SNAKE、MINES、2048、BLOCKS 是 MYDOS 自己從頭寫的程式。玩法概念（貪食蛇、踩地雷、數字合併、落下方塊）不受著作權保護；畫面、配色與文字都是 MYDOS 自己的設計，沒有使用任何原作的素材或名稱商標。
 
 ---

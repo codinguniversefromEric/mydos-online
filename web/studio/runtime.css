@@ -1,0 +1,91 @@
+/* App Studio：手機 app 的兩種外觀。都是 MYDOS 自己畫的 2010 年代風格，沒有使用任何真實系統的素材。
+   glossy = 寫實光澤風（條紋背景、藍色漸層標題列、圓角分組表格）
+   holo   = 深色風（黑底、青藍色重點色、直角清單）                                      */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body { overflow-x: hidden; user-select: none; -webkit-user-select: none; }
+#bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; }
+#navtitle { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#app { padding-bottom: 24px; }
+.row { display: block; width: 100%; margin: 0; border: 0; font: inherit; color: inherit; text-align: left; background: none; }
+button.row { cursor: pointer; }
+.label.big { font-size: 26px; text-align: center; padding-top: 18px; padding-bottom: 18px; }
+.toggle { display: flex; align-items: center; cursor: pointer; }
+.toggle .tlabel { flex: 1; }
+.toggle input { display: none; }
+.slider input { width: 100%; }
+.toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); padding: 9px 16px; opacity: 0;
+  transition: opacity .3s; pointer-events: none; max-width: 85%; text-align: center; z-index: 20; }
+.toast.show { opacity: 1; }
+.dialog-bg { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 30; }
+.dialog { width: 82%; }
+.dlg-ok { width: 100%; font: inherit; cursor: pointer; }
+
+/* ================= glossy ================= */
+body.glossy { font: 17px "Helvetica Neue", Helvetica, Arial, sans-serif; color: #111;
+  background: repeating-linear-gradient(90deg, #c5ccd4 0 5px, #cbd2d8 5px 7px); }
+.glossy #bar { height: 44px; padding: 0 6px; background: linear-gradient(#b5c1d1, #8296b0 50%, #7189a6 51%, #6d84a2);
+  border-bottom: 1px solid #2d3642; box-shadow: 0 1px 0 rgba(255,255,255,.3) inset; }
+.glossy #navtitle { text-align: center; color: #fff; font-weight: bold; font-size: 20px; text-shadow: 0 -1px 0 rgba(0,0,0,.55); padding-right: 58px; }
+.glossy #back { height: 30px; padding: 0 10px 0 12px; border-radius: 5px; border: 1px solid #3b4f6b; color: #fff; font: bold 12px "Helvetica Neue", Arial;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.5); background: linear-gradient(#8ea2bd, #57719a 50%, #4a6690 51%, #4f6a92); box-shadow: 0 1px 0 rgba(255,255,255,.3);
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%); cursor: pointer; }
+.glossy .header { margin: 18px 20px 6px; color: #4c566c; font-size: 16px; font-weight: bold; text-shadow: 0 1px 0 #fff; }
+.glossy .group { margin: 10px 9px; background: #fff; border: 1px solid #a9abae; border-radius: 10px; overflow: hidden; }
+.glossy .row { padding: 11px 12px; border-bottom: 1px solid #e0e0e0; font-weight: bold; }
+.glossy .row:last-child { border-bottom: 0; }
+.glossy .btn { text-align: center; color: #385487; }
+.glossy .btn:active, .glossy .item:active { color: #fff; background: linear-gradient(#058cf5, #015fe6); }
+.glossy .item { cursor: pointer; position: relative; padding-right: 28px; }
+.glossy .item::after { content: "›"; position: absolute; right: 12px; color: #999; font-size: 22px; top: 4px; }
+.glossy .label { font-weight: normal; }
+.glossy .field { font-weight: normal; outline: none; padding: 12px; color: #385487; }
+.glossy .switch { width: 78px; height: 27px; border-radius: 14px; border: 1px solid #919191; position: relative;
+  background: linear-gradient(#e6e6e6, #fdfdfd); box-shadow: inset 0 2px 3px rgba(0,0,0,.25); }
+.glossy .switch::before { content: "OFF"; position: absolute; right: 9px; top: 5px; font: bold 13px Arial; color: #808080; }
+.glossy .switch::after { content: ""; position: absolute; top: -1px; left: -1px; width: 27px; height: 27px; border-radius: 50%;
+  background: linear-gradient(#cfcfcf, #fcfcfc); border: 1px solid #a1a1a1; transition: left .2s; }
+.glossy .toggle input:checked + .switch { background: linear-gradient(#0e5fd8, #4c95f5); border-color: #0f4fa8; }
+.glossy .toggle input:checked + .switch::before { content: "ON"; left: 12px; right: auto; color: #fff; }
+.glossy .toggle input:checked + .switch::after { left: 50px; }
+.glossy .slider input { accent-color: #2f74d0; }
+.glossy .toast { background: rgba(0,0,0,.72); color: #fff; border-radius: 10px; font-size: 15px; }
+.glossy .dialog-bg { background: rgba(0,0,0,.25); }
+.glossy .dialog { padding: 14px 12px 10px; border-radius: 10px; border: 2px solid rgba(255,255,255,.85); color: #fff; text-align: center;
+  background: linear-gradient(rgba(55,80,140,.97), rgba(20,40,95,.97)); box-shadow: 0 4px 14px rgba(0,0,0,.6); position: relative; overflow: hidden; }
+.glossy .dialog::before { content: ""; position: absolute; left: -20%; right: -20%; top: -120px; height: 160px; border-radius: 50%; background: rgba(255,255,255,.18); }
+.glossy .dlg-title { font-weight: bold; font-size: 18px; text-shadow: 0 -1px 0 rgba(0,0,0,.5); margin-bottom: 6px; position: relative; }
+.glossy .dlg-msg { font-size: 15px; margin-bottom: 12px; position: relative; }
+.glossy .dlg-ok { height: 42px; border-radius: 6px; border: 1px solid #1a2a50; color: #fff; font-weight: bold; position: relative;
+  background: linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.12) 50%, rgba(255,255,255,.05) 51%, rgba(255,255,255,.15)); }
+
+/* ================= holo ================= */
+body.holo { font: 16px Roboto, "Droid Sans", Arial, sans-serif; color: #e8e8e8; background: #101214; }
+.holo #bar { height: 48px; padding: 0 8px 0 0; background: #222426; border-bottom: 2px solid #33b5e5; }
+.holo #back { width: 40px; height: 46px; border: 0; background: none; color: #bbb; font: 26px Arial; cursor: pointer; }
+.holo #back::before { content: "‹"; }
+.holo #back span { display: none; }
+.holo #navtitle { color: #fff; font-size: 18px; }
+.holo .header { margin: 16px 16px 0; padding-bottom: 4px; color: #33b5e5; font-size: 13px; font-weight: bold;
+  text-transform: uppercase; border-bottom: 2px solid #33b5e5; }
+.holo .group { margin: 0; }
+.holo .row { padding: 14px 16px; border-bottom: 1px solid #2c2e30; }
+.holo .btn { width: calc(100% - 32px); margin: 10px 16px 0; padding: 12px; text-align: center; border: 1px solid #4a4c4e; border-radius: 2px;
+  background: linear-gradient(#3c3e40, #303234); }
+.holo .btn:active, .holo .item:active { background: rgba(51,181,229,.5); }
+.holo .item { cursor: pointer; }
+.holo .label.big { color: #fff; font-weight: 300; font-size: 30px; }
+.holo .field { width: calc(100% - 32px); margin: 8px 16px; padding: 8px 2px; outline: none; border-bottom: 2px solid #33b5e5;
+  background: transparent; }
+.holo .switch { width: 70px; height: 26px; background: #3a3c3e; position: relative; }
+.holo .switch::after { content: "OFF"; position: absolute; left: 0; top: 0; width: 38px; height: 26px; background: #6a6c6e;
+  color: #ddd; font: bold 11px Arial; line-height: 26px; text-align: center; transition: left .15s; }
+.holo .toggle input:checked + .switch::after { content: "ON"; left: 32px; background: #33b5e5; color: #fff; }
+.holo .slider input { accent-color: #33b5e5; }
+.holo .toast { background: #303234; color: #eee; border-radius: 3px; font-size: 14px; box-shadow: 0 1px 4px #000; }
+.holo .dialog-bg { background: rgba(0,0,0,.6); }
+.holo .dialog { background: #282a2c; border-top: 2px solid #33b5e5; box-shadow: 0 2px 10px #000; }
+.holo .dlg-title { color: #33b5e5; font-size: 19px; padding: 14px 16px 10px; border-bottom: 1px solid #33b5e5; }
+.holo .dlg-msg { padding: 14px 16px 18px; font-size: 15px; }
+.holo .dlg-ok { height: 46px; border: 0; border-top: 1px solid #444; background: #282a2c; color: #eee; }
+.holo .dlg-ok:active { background: rgba(51,181,229,.5); }

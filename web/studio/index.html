@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant" data-title-zh="MYDOS App Studio 2010 — 復古手機 App 開發工具" data-title-en="MYDOS App Studio 2010 — code a phone app like it's 2010">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYDOS App Studio 2010</title>
+<meta name="description" content="Write a phone app like it's 2010: a retro IDE with a glossy or holo-style phone emulator, running in your browser. Part of MYDOS.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="studio.css?v=__BUILD__">
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="brand"><span class="logo">▲</span><span>MYDOS App Studio<small>2010 Edition</small></span></div>
+  <button class="tb run" id="run" title="Build &amp; Run (Ctrl+Enter)">▶ Run</button>
+  <button class="tb" id="stop" title="Stop the app">■ Stop</button>
+  <button class="tb" id="install" title="Install to the phone's home screen">⤓ <span data-en="Install">安裝到手機</span></button>
+  <span class="sep"></span>
+  <input class="projname" id="projname" value="My App" maxlength="12" title="App name">
+  <span class="sep"></span>
+  <span class="seg" id="skins"><button data-skin="glossy" class="on">Glossy</button><button data-skin="holo">Holo</button></span>
+  <span class="grow"></span>
+  <button class="tb" id="helpbtn">? <span data-en="API reference">API 說明</span></button>
+  <button class="tb" id="langbtn">EN</button>
+  <a href="../" data-en="← Back to MYDOS">← 回到 MYDOS</a>
+</header>
+
+<div class="main">
+  <nav class="side">
+    <h3 data-en="Templates">範例</h3>
+    <div id="templates"></div>
+    <h3 data-en="My apps">我的 App</h3>
+    <div id="myapps"></div>
+    <div class="hint" data-en="Pick a template, change the code, press &lt;b&gt;▶ Run&lt;/b&gt;. &lt;b&gt;Install&lt;/b&gt; puts your app on the phone's home screen. Your apps are kept in this browser.">選一個範例、改改程式碼，按 <b>▶ Run</b> 就會在右邊的手機上執行。按「安裝到手機」會把 app 放到主畫面。你的 app 存在這個瀏覽器裡。</div>
+  </nav>
+
+  <section class="center">
+    <div class="tabs"><span class="tab" id="tabname">main.js</span><span class="status" id="buildstatus">Ready</span></div>
+    <div class="editor">
+      <div class="gutter" id="gutter">1</div>
+      <textarea class="code" id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    </div>
+    <div class="console">
+      <div class="head">Console <button id="clearlog">Clear</button></div>
+      <div class="log" id="log"></div>
+    </div>
+  </section>
+
+  <section class="simwrap" id="simwrap">
+    <div class="device glossy" id="device">
+      <div class="screen">
+        <div class="statusbar">
+          <span class="bars"><i style="height:3px"></i><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:10px;opacity:.35"></i></span>
+          <span id="carrier">MYDOS</span>
+          <span class="clock" id="clock">9:41</span>
+          <span class="right"><span id="net">3G</span><span class="batt"><i></i></span></span>
+        </div>
+        <div class="viewport" id="viewport">
+          <div class="home" id="home">
+            <div class="grid" id="grid"></div>
+            <div class="dots">● ○</div>
+            <div class="dock" id="dock"></div>
+          </div>
+        </div>
+      </div>
+      <button class="hw-back" id="hwback" title="Back">←</button>
+      <button class="hw" id="hwhome" title="Home"></button>
+      <button class="hw-menu" id="hwmenu" title="Menu">≡</button>
+    </div>
+    <div class="simcap" id="simcap">Glossy 3.5" · 320×480</div>
+  </section>
+</div>
+
+<div class="help" id="help">
+  <div class="panel">
+    <header><span data-en="App API reference">App API 說明</span><button class="tb" id="helpclose">✕</button></header>
+    <div class="body">
+      <p data-en="Apps are plain JavaScript. Everything on screen comes from the &lt;code&gt;app&lt;/code&gt; object, a bit like the UI kits of 2010. &lt;code&gt;console.log&lt;/code&gt; goes to the Console below the editor.">App 就是一般的 JavaScript。畫面上的東西都透過 <code>app</code> 物件產生，有點像 2010 年代的 UI 套件；<code>console.log</code> 會印到編輯器下面的 Console。</p>
+<pre>app.title("Hello");
+const n = app.label("Taps: 0");
+let taps = 0;
+app.button("Tap me", () =&gt; n.set("Taps: " + ++taps));</pre>
+      <table>
+        <tr><td>app.title(text)</td><td data-en="Title in the bar at the top">上方標題列的文字</td></tr>
+        <tr><td>app.section(header?)</td><td data-en="Start a new group (with an optional header)">開始新的一組（可以加標題）</td></tr>
+        <tr><td>app.label(text, {big})</td><td data-en="Text; returns an object with .set(text)">一行文字；回傳的物件有 .set(text)</td></tr>
+        <tr><td>app.button(text, fn)</td><td data-en="Button; fn runs when tapped">按鈕，點了執行 fn</td></tr>
+        <tr><td>app.input(placeholder, {number})</td><td data-en="Text box: .value(), .number(), .set(v), .onChange(fn)">輸入框：.value()、.number()、.set(v)、.onChange(fn)</td></tr>
+        <tr><td>app.toggle(text, on, fn)</td><td data-en="On/off switch; fn(isOn)">開關；fn(是否打開)</td></tr>
+        <tr><td>app.slider(min, max, value, fn)</td><td data-en="Slider; fn(value)">滑桿；fn(數值)</td></tr>
+        <tr><td>app.list(items, fn)</td><td data-en="Tappable list; fn(item, index); .set(items) refreshes it">可以點的清單；fn(項目, 第幾個)；.set(items) 更新</td></tr>
+        <tr><td>app.toast(text)</td><td data-en="Small message that fades away">一下子就消失的小訊息</td></tr>
+        <tr><td>app.alert(title, message)</td><td data-en="Dialog with an OK button">有 OK 按鈕的對話框</td></tr>
+        <tr><td>app.background(css)</td><td data-en="Change the screen background">換整個畫面的背景</td></tr>
+        <tr><td>app.beep(freq, ms)</td><td data-en="8-bit beep">8-bit 嗶一聲</td></tr>
+        <tr><td>app.songs() · app.play(name, onEnd) · app.stop()</td><td data-en="Built-in songs: public-domain classics as chiptunes">內建歌曲：公有領域的古典名曲，編成晶片音樂</td></tr>
+        <tr><td>app.every(ms, fn) · app.after(ms, fn) · app.cancel(id)</td><td data-en="Timers">計時器</td></tr>
+        <tr><td>app.save(key, value) · app.load(key, fallback)</td><td data-en="Remember data for this app (in this browser)">幫這個 app 記住資料（存在這個瀏覽器）</td></tr>
+        <tr><td>app.home()</td><td data-en="Go back to the home screen">回到主畫面</td></tr>
+      </table>
+      <p data-en="Apps run in a sandboxed frame: they can't see this site or your other data. If an app throws an error, the phone shows that it stopped and the Console shows the line.">App 在隔離的 sandbox 裡執行，看不到這個網站或你的其他資料。程式出錯時，手機會顯示 app 已停止，Console 會告訴你是哪一行。</p>
+      <p data-en="Songs: Für Elise and Ode to Joy (Beethoven), Canon in D (Pachelbel), The Entertainer (Joplin), Greensleeves, Minuet in G (Petzold), Twinkle Twinkle. All are public domain; the 8-bit arrangements are MYDOS's own.">歌曲：〈給愛麗絲〉、〈歡樂頌〉（貝多芬）、〈卡農〉（帕海貝爾）、〈The Entertainer〉（Joplin）、〈綠袖子〉、〈小步舞曲〉（Petzold）、〈小星星〉。都是公有領域的曲子，8-bit 編曲是 MYDOS 自己做的。</p>
+    </div>
+  </div>
+</div>
+
+<script src="../i18n.js?v=__BUILD__"></script>
+<script src="songs.js?v=__BUILD__"></script>
+<script src="templates.js?v=__BUILD__"></script>
+<script src="studio.js?v=__BUILD__"></script>
+</body>
+</html>

@@ -72,9 +72,13 @@ After that, every push to `main` rebuilds and redeploys through `.github/workflo
 
 The page is in Chinese or English depending on your browser language; the **EN / 中** button on the taskbar switches.
 
+### App Studio 2010
+
+The site's [App Studio](https://codinguniversefromeric.github.io/mydos-online/studio/) is a retro phone-app IDE: write JavaScript, press Run, and it runs in a Glossy- or Holo-style phone emulator, with 8-bit versions of public-domain classics. See the [tutorial](docs/en/studio-tutorial.md).
+
 ### Online guestbook and high scores
 
-Visitors to the web version can type `SIGN` in MYDOS to leave a message, and everyone can read it with `GUESTBOOK` or the Guestbook window on the desktop. Finished games of SNAKE, BLOCKS, 2048 and CODEWORD can go on a shared high-score board. Both need a free Supabase database; see the [guestbook setup](docs/en/guestbook-setup.md). Without it everything still works, but messages stay in your own tab.
+Visitors to the web version can type `SIGN` in MYDOS to leave a message, and everyone can read it with `GUESTBOOK` or the Guestbook window on the desktop. Finished games of SNAKE, BLOCKS, 2048, CODEWORD and DEFRAG can go on a shared high-score board. Both need a free Supabase database; see the [guestbook setup](docs/en/guestbook-setup.md). Without it everything still works, but messages stay in your own tab.
 
 ## Try it
 
@@ -88,6 +92,7 @@ BLOCKS                  falling blocks (amber CRT style)
 MINES                   minesweeper (MINES 2 is the 16x16 board)
 2048                    slide and merge numbers
 CODEWORD                crack a 6-letter computer word from HIT/NEAR clues
+DEFRAG                  a MYDOS original: the disk defragmenting puzzle
 SCORES                  online high scores (web version)
 GUESS                   guess the number
 LIFE                    Game of Life animation, any key stops it
@@ -113,7 +118,7 @@ src/                kernel
   shell.c cmd_fs.c batch.c  command prompt
 user/               user programs
   lib/              tiny C library
-  programs/         games SNAKE BLOCKS MINES 2048 CODEWORD, plus HELLO GUESS WC UPPER LIFE CRASH
+  programs/         games SNAKE BLOCKS MINES 2048 CODEWORD DEFRAG, plus HELLO GUESS WC UPPER LIFE CRASH
 disk/               initial contents of drive C: (AUTOEXEC.BAT, README.TXT…)
 web/                web version (index.html, QEMU Wasm loader)
 tools/              scripts to fetch QEMU Wasm and publish to GitHub Pages
@@ -135,6 +140,8 @@ docs/               a tutorial for every milestone (Chinese); docs/en/ has the E
 | [Web](docs/en/web-tutorial.md) | v1.0 | Serial keyboard, ANSI escapes, QEMU Wasm, GitHub Pages |
 | [Games](docs/en/games-tutorial.md) | v1.0 | Game loops, non-blocking input, redrawing only what changed, piece bitmasks, flood fill |
 | [Guestbook](docs/en/guestbook-setup.md) | v1.0 | OSC escape sequences, patching a disk image in place, Supabase and Row Level Security |
+| [Explain window](docs/en/explain-tutorial.md) | v1.0 | Kernel counters, which layers each command touches, learning the OS from real numbers |
+| [App Studio 2010](docs/en/studio-tutorial.md) | v1.0 | Sandboxed iframes, postMessage, Web Audio chiptunes, a 2010s phone UI |
 | [High scores](docs/en/highscores-tutorial.md) | v1.0 | A new system call, filtering user input in the kernel, database checks, being honest about cheating |
 
 Every milestone is one git commit; `git log` and `git show` show what each step changed.

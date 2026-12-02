@@ -1,3 +1,4 @@
+#include "stats.h"
 #include "mm.h"
 #include "string.h"
 #include "panic.h"
@@ -52,6 +53,7 @@ void heap_init(void) {
 
 void *kmalloc(size_t size) {
     if (!size) return 0;
+    kstats.kmallocs++;
     size = ALIGN_UP(size, 16);
     for (int attempt = 0; attempt < 2; attempt++) {
         for (struct block *b = head; b; b = b->next) {
