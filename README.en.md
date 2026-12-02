@@ -94,6 +94,8 @@ MINES                   minesweeper (MINES 2 is the 16x16 board)
 CODEWORD                crack a 6-letter computer word from HIT/NEAR clues
 DEFRAG                  a MYDOS original: the disk defragmenting puzzle
 SCORES                  online high scores (web version)
+EDIT \BASIC\HELLO.BAS   full-screen editor (F2 saves)
+BASIC \BASIC\GUESS      run a BASIC program; plain BASIC starts interactive mode
 GUESS                   guess the number
 LIFE                    Game of Life animation, any key stops it
 CRASH                   a program that corrupts memory on purpose, to see the system protect itself
@@ -118,7 +120,7 @@ src/                kernel
   shell.c cmd_fs.c batch.c  command prompt
 user/               user programs
   lib/              tiny C library
-  programs/         games SNAKE BLOCKS MINES 2048 CODEWORD DEFRAG, plus HELLO GUESS WC UPPER LIFE CRASH
+  programs/         EDIT, BASIC, games SNAKE BLOCKS MINES 2048 CODEWORD DEFRAG, plus HELLO GUESS WC UPPER LIFE CRASH
 disk/               initial contents of drive C: (AUTOEXEC.BAT, README.TXT…)
 web/                web version (index.html, QEMU Wasm loader)
 tools/              scripts to fetch QEMU Wasm and publish to GitHub Pages
@@ -140,6 +142,8 @@ docs/               a tutorial for every milestone (Chinese); docs/en/ has the E
 | [Web](docs/en/web-tutorial.md) | v1.0 | Serial keyboard, ANSI escapes, QEMU Wasm, GitHub Pages |
 | [Games](docs/en/games-tutorial.md) | v1.0 | Game loops, non-blocking input, redrawing only what changed, piece bitmasks, flood fill |
 | [Guestbook](docs/en/guestbook-setup.md) | v1.0 | OSC escape sequences, patching a disk image in place, Supabase and Row Level Security |
+| [Real PC or VirtualBox](docs/en/real-hardware.md) | v1.0 | Why it is a real OS, VirtualBox steps, the limits of real hardware |
+| [EDIT and BASIC](docs/en/basic-tutorial.md) | v1.0 | A full-screen editor, an interpreter, recursive descent, drive C: saved in the browser (IndexedDB + FAT16 in JS) |
 | [Explain window](docs/en/explain-tutorial.md) | v1.0 | Kernel counters, which layers each command touches, learning the OS from real numbers |
 | [App Studio 2010](docs/en/studio-tutorial.md) | v1.0 | Sandboxed iframes, postMessage, Web Audio chiptunes, a 2010s phone UI |
 | [High scores](docs/en/highscores-tutorial.md) | v1.0 | A new system call, filtering user input in the kernel, database checks, being honest about cheating |

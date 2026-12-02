@@ -45,6 +45,10 @@ Module['preRun'].push(function (mod) {
             })
             .then(async (buf) => {
                 const bytes = new Uint8Array(buf);
+                if (name === 'disk.img' && typeof Persist !== 'undefined') {
+                    const n = await Persist.prepare(bytes);   // 把你存在這個瀏覽器的檔案搬回 C 槽
+                    if (n) showStatus('Restored ' + n + ' file(s) on drive C: from this browser');
+                }
                 if (name === 'disk.img' && typeof Guestbook !== 'undefined') {
                     await guestbookReady;
                     Guestbook.patchDisk(bytes);         // 把線上留言填進 C:\GUEST\BOOK.TXT

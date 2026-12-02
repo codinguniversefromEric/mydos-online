@@ -45,7 +45,8 @@ static void ok(const char *what) { kprintf("[ ok ] %s\n", what); }
 
 void kmain(void) {
     serial_init();
-    serial_ansi_clear();                          // 清掉 BIOS 留在序列埠終端機上的字
+    // 不清掉序列埠上 BIOS 留下的字：讓大家看到這台（虛擬）PC 真的是從 BIOS 一路開機上來的
+    serial_puts("\r\n\x1b[90m-- BIOS done. Limine loaded the MYDOS kernel in 64-bit mode. --\x1b[0m\r\n\r\n");
     if (!LIMINE_BASE_REVISION_SUPPORTED(base_revision)) hcf();
     if (!fb_req.response || fb_req.response->framebuffer_count < 1) hcf();
     struct limine_framebuffer *fb = fb_req.response->framebuffers[0];

@@ -139,7 +139,9 @@
   .ex-layer.on.ex-hw { background: #e6e6e6; border-color: #404040; }
   .ex-layer + .ex-layer::before { content: "▼"; position: absolute; left: 50%; top: -10px; font-size: 8px; color: #bbb; transform: translateX(-50%); }
   .ex-layer.on + .ex-layer.on::before { color: #000080; }
-  .ex-text { margin: 10px 0 6px; }
+  .ex-plain { margin: 10px 0 4px; font-size: 14px; font-weight: bold; color: #000080; }
+  .ex-detail summary { cursor: pointer; color: #555; font-size: 12px; }
+  .ex-text { margin: 4px 0 6px; }
   .ex-note { margin: 0 0 6px; color: #555; }
   .ex-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; }
   .ex-links a { color: #000080; }
@@ -269,11 +271,14 @@
     </div>
     <div class="paper sunken">
       <h1>MYDOS 1.0</h1>
-      <p data-en="A 64-bit DOS-style operating system written from scratch in C, designed for humans and AI together. The black screen is not a video: a real virtual PC is running in your browser, booting from the BIOS all the way into the MYDOS kernel.">一個從零開始用 C 寫的 64 位元 DOS 風格作業系統，為人類和 AI 一起設計。左邊的黑色畫面不是錄影：瀏覽器裡真的跑著一台虛擬 PC，從 BIOS 一路開進 MYDOS 核心。</p>
+      <p data-en="A 64-bit DOS-style operating system written from scratch in C, designed for humans and AI together. The black screen is not a video: a real virtual PC is running in your browser, booting from the BIOS all the way into the MYDOS kernel. The web page is only the frame: the very same &lt;code&gt;MYDOS.ISO&lt;/code&gt; boots in VirtualBox or on a real PC (download it from the Start menu).">一個從零開始用 C 寫的 64 位元 DOS 風格作業系統，為人類和 AI 一起設計。左邊的黑色畫面不是錄影：瀏覽器裡真的跑著一台虛擬 PC，從 BIOS 一路開進 MYDOS 核心。網頁只是外框；同一個 <code>MYDOS.ISO</code> 也能在 VirtualBox 或真的電腦上開機（Start 選單可以下載）。</p>
       <p><span data-en="Click the black screen and type, or click a command:">點一下黑色畫面就能打字，或直接點指令：</span><br>
         <kbd data-cmd="HELP">HELP</kbd> <kbd data-cmd="DIR \BIN">DIR \BIN</kbd> <kbd data-cmd="DEMO Ada">DEMO Ada</kbd>
         <kbd data-cmd="GUESS">GUESS</kbd> <kbd data-cmd="LIFE">LIFE</kbd> <kbd data-cmd="CRASH">CRASH</kbd>
         <kbd data-cmd="MEM">MEM</kbd> <kbd data-cmd="TIME">TIME</kbd> <kbd data-cmd="SIGN">SIGN</kbd></p>
+      <p><span data-en="Write your own programs (saved in this browser):">自己寫程式（會存在這個瀏覽器）：</span><br>
+        <kbd data-cmd="BASIC \BASIC\HELLO">BASIC \BASIC\HELLO</kbd> <kbd data-cmd="EDIT \BASIC\GUESS.BAS">EDIT \BASIC\GUESS.BAS</kbd>
+        <kbd data-cmd="BASIC \BASIC\BOUNCE">BASIC \BASIC\BOUNCE</kbd> <kbd data-cmd="BASIC">BASIC</kbd></p>
       <p><span data-en="Games (arrow keys, Q quits; Esc in CODEWORD):">遊戲（方向鍵操作，Q 離開）：</span><br>
         <kbd data-cmd="SNAKE">SNAKE</kbd> <kbd data-cmd="BLOCKS">BLOCKS</kbd> <kbd data-cmd="MINES">MINES</kbd>
         <kbd data-cmd="2048">2048</kbd> <kbd data-cmd="CODEWORD">CODEWORD</kbd> <kbd data-cmd="DEFRAG">DEFRAG</kbd> <kbd data-cmd="GAMES">GAMES</kbd> <kbd data-cmd="SCORES">SCORES</kbd><br><span data-en="Type your name when a game ends to get on the shared High Scores.">玩完輸入名字就能登上所有人共用的「排行榜」。</span></p>
@@ -341,8 +346,11 @@
     <li><button type="button" data-open="studio"><span class="glyph studio" aria-hidden="true">▲</span><span data-en="App Studio 2010 (phone apps)">App Studio 2010（寫手機 App）</span></button></li>
     <li><a href="https://github.com/codinguniversefromEric/mydos-online" target="_blank" rel="noopener"><img src="favicon.svg" alt=""><span data-en="Source code (GitHub)">原始碼（GitHub）</span></a></li>
     <li><a href="https://github.com/codinguniversefromEric/mydos-online/tree/main/docs" data-href-en="https://github.com/codinguniversefromEric/mydos-online/tree/main/docs/en" target="_blank" rel="noopener"><span class="glyph" aria-hidden="true"></span><span data-en="Tutorials">教學文件</span></a></li>
+    <li><a href="mydos.iso" download><span class="glyph" aria-hidden="true"></span><span data-en="Download MYDOS.ISO">下載 MYDOS.ISO</span></a></li>
+    <li><a href="https://github.com/codinguniversefromEric/mydos-online/blob/main/docs/real-hardware.md" data-href-en="https://github.com/codinguniversefromEric/mydos-online/blob/main/docs/en/real-hardware.md" target="_blank" rel="noopener"><span class="glyph" aria-hidden="true"></span><span data-en="Boot it on a real PC / VirtualBox">在真電腦或 VirtualBox 開機</span></a></li>
     <li><a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener"><span class="glyph" aria-hidden="true"></span><span data-en="Licenses &amp; notices">授權與第三方聲明</span></a></li>
     <hr>
+    <li><button type="button" id="resetc"><span class="glyph" aria-hidden="true"></span><span data-en="Reset drive C:…">清空我的 C 槽…</span></button></li>
     <li><button type="button" onclick="location.reload()"><img src="favicon.svg" alt=""><span data-en="Restart…">重新開機…</span></button></li>
   </ul>
 </div>
@@ -362,8 +370,12 @@
 <!-- 必須放在網站根目錄：Service Worker 只能管自己所在資料夾以下的網頁 -->
 <script src="coi-serviceworker.js"></script>
 <script>
-  // App Studio 的「在新分頁開啟」
+  // App Studio 的「在新分頁開啟」、清空 C 槽
   document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('resetc').addEventListener('click', () => {
+      const msg = window.MYDOS_T ? MYDOS_T('要刪掉存在這個瀏覽器的 C 槽檔案，回到全新的 MYDOS 嗎？', 'Delete the drive C: files saved in this browser and start fresh?') : 'Reset?';
+      if (confirm(msg)) Persist.reset();
+    });
     document.getElementById('studio-newtab').addEventListener('click', (e) => { e.stopPropagation(); window.open('studio/', '_blank', 'noopener'); });
   });
 </script>
@@ -372,6 +384,8 @@
 <!-- ?v=__BUILD__：部署時換成 commit 編號，瀏覽器就不會拿快取裡的舊檔 -->
 <script src="i18n.js?v=__BUILD__"></script>
 <script src="guestbook-config.js?v=__BUILD__"></script>
+<script src="fat16.js?v=__BUILD__"></script>
+<script src="persist.js?v=__BUILD__"></script>
 <script src="guestbook.js?v=__BUILD__"></script>
 <script src="scores.js?v=__BUILD__"></script>
 <script src="explain.js?v=__BUILD__"></script>
@@ -579,6 +593,7 @@
       if (line && line.translateToString(true).startsWith('C:\\')) {
         ready = true;
         showStatus('Ready — click the screen and type, or click a command below.');
+        if (typeof Persist !== 'undefined') Persist.setReady();
         setLed('on');
         watcher.dispose();
       }
@@ -586,6 +601,7 @@
 
     // SIGN：MYDOS 從序列埠送出「ESC ] 7777 ; SIGN ; 名字 ; 留言 BEL」，在這裡攔截並存進線上留言簿
     term.parser.registerOscHandler(7777, (data) => {
+      if (data === 'SYNC') { Persist.schedule(); return true; }               // MYDOS 寫了磁碟：存進這個瀏覽器
       if (data.startsWith('STAT;')) { Explain.show(data); return true; }   // 解說視窗：這個指令讓 OS 做了多少事
       if (data.startsWith('SCORE;')) {
         const [game, name, score] = data.slice(6).split(';');

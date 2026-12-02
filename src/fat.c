@@ -1,3 +1,4 @@
+#include "serial.h"
 #include "fs.h"
 #include "ata.h"
 #include "mm.h"
@@ -387,7 +388,7 @@ int fs_read_file(const char *path, void **data, uint32_t *size) {
     return 0;
 }
 
-int fs_write_file(const char *path, const void *data, uint32_t size) {
+static int do_write_file(const char *path, const void *data, uint32_t size) {
     struct dirent e;
     uint32_t dir, idx;
     char name11[11];
@@ -445,7 +446,7 @@ static int erase_entry(uint32_t dir, uint32_t idx) {
     return 0;
 }
 
-int fs_delete(const char *path) {
+static int do_delete(const char *path) {
     struct dirent e;
     uint32_t dir, idx;
     int r = walk(path, &e, &dir, &idx);
@@ -457,7 +458,7 @@ int fs_delete(const char *path) {
     return erase_entry(dir, idx);
 }
 
-int fs_mkdir(const char *path) {
+static int do_mkdir(const char *path) {
     struct dirent e;
     uint32_t dir, idx;
     char name11[11];
@@ -493,7 +494,7 @@ int fs_mkdir(const char *path) {
     return entry_put(dir, idx, &e);
 }
 
-int fs_rmdir(const char *path) {
+static int do_rmdir(const char *path) {
     struct dirent e, sub;
     uint32_t dir, idx;
     int r = walk(path, &e, &dir, &idx);
@@ -511,7 +512,7 @@ int fs_rmdir(const char *path) {
     return erase_entry(dir, idx);
 }
 
-int fs_rename(const char *path, const char *new_name) {
+static int do_rename(const char *path, const char *new_name) {
     struct dirent e, other;
     uint32_t dir, idx, oidx;
     char name11[11];
@@ -548,3 +549,14 @@ const char *fs_strerror(int err) {
     default:           return "Unknown error";
     }
 }
+
+// ---------------------------------------------------------------------
+//  每次改動磁碟之後，從序列埠送一個看不見的 OSC「SYNC」。
+//  網頁版收到就把 C 槽存進瀏覽器（IndexedDB），重新整理檔案也還在；本機版的終端機會忽略它。
+// ---------------------------------------------------------------------
+static int notify(int r) { if (r == 0) serial_puts("\x1b]7777;SYNC\x07"); return r; }
+int fs_write_file(const char *path, const void *data, uint32_t size) { return notify(do_write_file(path, data, size)); }
+int fs_delete(const char *path)                                    { return notify(do_delete(path)); }
+int fs_mkdir(const char *path)                                     { return notify(do_mkdir(path)); }
+int fs_rmdir(const char *path)                                     { return notify(do_rmdir(path)); }
+int fs_rename(const char *path, const char *new_name)              { return notify(do_rename(path, new_name)); }

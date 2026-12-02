@@ -99,10 +99,65 @@ const Explain = (() => {
         SCORES:{ zh: '批次檔，內容是 TYPE \\GUEST\\SCORES.TXT。網頁在開機前把線上排行榜寫進這個檔案。', en: 'A batch file containing TYPE \\GUEST\\SCORES.TXT. The page wrote the online high scores into that file before boot.',
                  src: 'disk/BIN/SCORES.BAT', tut: 'highscores-tutorial.md', next: ['SNAKE'] },
     };
+    PROGS.EDIT = { zh: 'EDIT 是 ring 3 的全螢幕編輯器：用 open/read 把整個檔案讀進記憶體，每按一鍵只用 gotoxy + puts 重畫那一行。按 F2 存檔時用 open/write/close，close 那一刻核心才把資料寫進 FAT16，網頁版接著把 C 槽存進瀏覽器。',
+                   en: 'EDIT is a full-screen ring 3 editor: it reads the whole file with open/read, and each key press redraws just that line with gotoxy + puts. F2 saves with open/write/close; the kernel writes to FAT16 at close, then the web version saves drive C: in your browser.',
+                   src: 'user/programs/edit.c', tut: 'basic-tutorial.md', next: ['BASIC \\BASIC\\HELLO', 'DIR \\BASIC'] };
+    PROGS.BASIC = { zh: 'BASIC 是一個直譯器：它本身是 ring 3 程式，讀你的 .BAS 文字，一行一行「邊讀邊做」。你的 BASIC 程式在直譯器裡跑，直譯器又在 MYDOS 裡跑，所以 PRINT 最後還是變成系統呼叫——看看上面系統呼叫的次數。',
+                    en: 'BASIC is an interpreter: a ring 3 program that reads your .BAS text and runs it line by line as it goes. Your BASIC program runs inside the interpreter, which runs inside MYDOS, so PRINT still ends up as system calls — see the count above.',
+                    src: 'user/programs/basic.c', tut: 'basic-tutorial.md', next: ['EDIT \\BASIC\\GUESS.BAS', 'BASIC \\BASIC\\STARS'] };
     const GAME = { zh: '遊戲是普通的 ring 3 程式：用 pollkey 系統呼叫不等待地讀鍵盤、用 sleep 控制速度、只重畫有變的格子。玩一局下來系統呼叫可能上萬次。',
                    en: 'Games are ordinary ring 3 programs: pollkey reads the keyboard without waiting, sleep sets the pace, and only changed cells are redrawn. One round can make tens of thousands of system calls.',
                    src: 'user/programs/', tut: 'games-tutorial.md', next: ['MEM', 'SCORES'] };
-    ['SNAKE', 'BLOCKS', 'MINES', '2048', 'CODEWORD', 'DEFRAG'].forEach((g) => { PROGS[g] = Object.assign({}, GAME, { src: 'user/programs/' + g.toLowerCase() + '.c' }); });
+    const GAME_NAMES = ['SNAKE', 'BLOCKS', 'MINES', '2048', 'CODEWORD', 'DEFRAG'];
+    GAME_NAMES.forEach((g) => { PROGS[g] = Object.assign({}, GAME, { src: 'user/programs/' + g.toLowerCase() + '.c' }); });
+
+    // 一句話版：用生活比喻講原理，放在技術說明前面。懂的人掃過一句就好，剛入門的人看這句就知道在幹嘛。
+    const PLAIN = {
+        HELP:  ['命令列有一張「功能表」，HELP 就是把它念出來。', 'The prompt keeps a menu of commands; HELP reads it out loud.'],
+        VER:   ['問電腦「你是哪一版？」，答案早就寫好在程式裡。', 'Asking "which version are you?" — the answer is baked into the program.'],
+        CLS:   ['把螢幕這塊黑板擦乾淨。', 'Wiping the blackboard that is the screen.'],
+        COLOR: ['換一支不同顏色的粉筆繼續寫。', 'Picking up a different colored chalk.'],
+        ECHO:  ['電腦照著念一遍你給的字。', 'The computer repeats back what you gave it.'],
+        DIR:   ['硬碟像一座圖書館，DIR 是去看書架上的目錄卡。', 'The disk is a library; DIR reads the catalog cards on a shelf.'],
+        CD:    ['走到圖書館的另一個房間。', 'Walking into another room of the library.'],
+        MD:    ['在圖書館裡新增一個空書架，還要在目錄卡上登記。', 'Adding an empty shelf to the library, and registering it in the catalog.'],
+        RD:    ['拆掉一個空書架，把它的位置還給圖書館。', 'Removing an empty shelf and giving its space back.'],
+        TYPE:  ['一本書可能被拆成好幾段放在不同地方，TYPE 照著「下一段在哪」的指示一段段找回來念。', 'A file may be stored in pieces all over the disk; TYPE follows the "next piece is over there" notes and reads them in order.'],
+        COPY:  ['影印一本書，再把影本放上書架、登記到目錄卡。', 'Photocopying a book, shelving the copy and adding it to the catalog.'],
+        DEL:   ['刪除只是把目錄卡劃掉，書頁還在，之後會被新資料蓋過去。', 'Deleting only crosses out the catalog card; the pages stay until something new is written over them.'],
+        REN:   ['只換書背上的名字，書的內容完全不動。', 'Changing only the title on the spine; the book itself doesn\'t move.'],
+        VOL:   ['看硬碟的名牌，再數數還剩幾格空位。', 'Reading the disk\'s name tag and counting the empty spaces left.'],
+        MEM:   ['記憶體像一大格一大格的置物櫃，MEM 數有幾格被用掉。', 'Memory is rows of lockers; MEM counts how many are taken.'],
+        TIME:  ['主機板上有一顆靠電池走的小時鐘，關機也不會停。', 'The motherboard has a small battery-powered clock that keeps running even when the PC is off.'],
+        DATE:  ['同一顆小時鐘也記得日期，星期幾則用公式算出來。', 'The same clock knows the date; the weekday is worked out with a formula.'],
+        UPTIME:['電腦裡有個節拍器每秒響 100 下，數了幾下就知道開機多久。', 'A metronome inside ticks 100 times a second; counting ticks tells how long it has been running.'],
+        SIGN:  ['在你的電腦寫下留言，再用一張「隱形紙條」交給網頁寄出去。', 'Your message is written on your disk, then passed to the web page on an invisible note to send online.'],
+        GUESTBOOK: ['開機前網頁就把大家的留言夾進這本簿子裡了。', 'Before boot, the page slipped everyone\'s messages into this book.'],
+        REBOOT:['按下電腦裡那顆「重新開始」的按鈕。', 'Pressing the computer\'s own restart button.'],
+        HELLO: ['程式是住在「客房」的客人：可以做事，但不能碰廚房和電箱，要什麼都得請核心幫忙。', 'A program is a guest in the guest room: it can do things, but can\'t touch the kitchen or the fuse box — it has to ask the kernel.'],
+        CRASH: ['客人在房間裡搗亂，管理員（核心）馬上請他離開，整棟樓照常運作。', 'A guest misbehaves; the manager (the kernel) shows them out, and the rest of the building carries on.'],
+        WC:    ['程式請核心把書拿來，自己數有幾行、幾個字。', 'The program asks the kernel to fetch the book, then counts the lines and words itself.'],
+        UPPER: ['讀一本書、全部改成大寫，抄成一本新書。', 'Reading a book, changing everything to capitals, and writing out a new copy.'],
+        GUESS: ['程式在等你回答時，電腦會去打個盹，你一按鍵就醒來。', 'While the program waits for your answer, the computer naps and wakes up the moment you press a key.'],
+        LIFE:  ['每一格的生死只看旁邊八個鄰居；畫一格就要請核心幫一次忙。', 'Each cell lives or dies by its eight neighbors; every cell drawn is one request to the kernel.'],
+        GAMES: ['批次檔像一張待辦清單，電腦照著一行一行做。', 'A batch file is a to-do list the computer works through line by line.'],
+        DEMO:  ['同樣是待辦清單，但會看情況跳著做（IF、GOTO）。', 'Another to-do list, but it can skip around depending on what happens (IF, GOTO).'],
+        SCORES:['開機前網頁就把線上排行榜抄進這個檔案了。', 'Before boot, the page copied the online leaderboard into this file.'],
+        EDIT:  ['在記憶體裡改稿，按 F2 才真正寫進硬碟。', 'You edit a draft in memory; F2 is what actually writes it to the disk.'],
+        BASIC: ['BASIC 是一位翻譯員：一行行讀你寫的程式，翻成電腦要做的事。', 'BASIC is an interpreter: it reads your program line by line and translates it into actions.'],
+        GAME:  ['遊戲一直在做三件事：看你按了什麼、更新畫面、休息一下，一秒好幾十次。', 'A game loops through three steps many times a second: check the keys, update the picture, rest a moment.'],
+        UNKNOWN:['電腦找遍了它知道的地方，都沒有這個名字的程式。', 'The computer looked everywhere it knows and found no program with that name.'],
+    };
+    const LAYER_PLAIN = {
+        you:   ['你按下的鍵', 'the keys you press'],
+        shell: ['接待櫃台：聽懂你要什麼', 'front desk: works out what you asked for'],
+        prog:  ['客房裡的客人（被隔離保護）', 'a guest in a guest room (kept separate)'],
+        sys:   ['服務鈴：程式請核心幫忙', 'service bell: the program asks the kernel for help'],
+        fs:    ['圖書館員：管檔案放在哪', 'librarian: knows where every file lives'],
+        mem:   ['置物櫃管理員：分配記憶體', 'locker manager: hands out memory'],
+        drv:   ['翻譯官：跟各種硬體說話', 'translators that talk to each device'],
+        hw:    ['真正的機器（這裡是模擬出來的）', 'the actual machine (emulated here)'],
+    };
     const ALIAS = { CHDIR: 'CD', MKDIR: 'MD', RMDIR: 'RD', ERASE: 'DEL', RENAME: 'REN' };
 
     const LAYERS = [
@@ -117,6 +172,8 @@ const Explain = (() => {
     ];
 
     let last = null;
+    let detailsOpen = true;
+    try { detailsOpen = localStorage.getItem('mydos-ex-details') !== '0'; } catch (e) { /* 預設展開 */ }
 
     function parse(data) {
         // data = "STAT;指令;sys=1;rd=2;…"
@@ -131,13 +188,13 @@ const Explain = (() => {
         if (/^CD[.\\]/.test(name)) name = 'CD';
         if (/^ECHO\./.test(name)) name = 'ECHO';
         name = ALIAS[name] || name;
-        if (CMDS[name]) return { name, kind: 'builtin', ...CMDS[name] };
+        if (CMDS[name]) return { name, kind: 'builtin', plain: PLAIN[name], ...CMDS[name] };
         const base = name.replace(/\.(EXE|BAT)$/, '');
-        if (PROGS[base]) return { name: base, kind: s.prog ? 'program' : 'batch', ...PROGS[base] };
-        if (s.prog) return { name: base, kind: 'program', ...PROGS.HELLO,
+        if (PROGS[base]) return { name: base, kind: s.prog ? 'program' : 'batch', plain: PLAIN[base] || (GAME_NAMES.includes(base) ? PLAIN.GAME : null), ...PROGS[base] };
+        if (s.prog) return { name: base, kind: 'program', ...PROGS.HELLO, plain: PLAIN.HELLO,
             zh: '這是一支 ring 3 程式。核心先在目前目錄和 \\BIN 找 ' + base + '.EXE，找到後載入 ELF、進入 ring 3；程式要做的每件事都經過系統呼叫。',
             en: 'A ring 3 program. The kernel looked for ' + base + '.EXE in the current directory and \\BIN, loaded the ELF and entered ring 3; everything it does goes through system calls.' };
-        return { name: base, kind: 'unknown', src: 'src/shell.c', tut: 'milestone7-tutorial.md', next: ['HELP', 'DIR \\BIN'],
+        return { name: base, kind: 'unknown', plain: PLAIN.UNKNOWN, src: 'src/shell.c', tut: 'milestone7-tutorial.md', next: ['HELP', 'DIR \\BIN'],
             zh: '這不是內建指令，所以命令列依序在目前目錄和 \\BIN 找 ' + base + '.EXE 和 ' + base + '.BAT。都找不到就回「Bad command or file name」——找的過程讀了下面這些磁區。',
             en: 'Not a built-in, so the shell looked for ' + base + '.EXE and ' + base + '.BAT in the current directory and \\BIN. Finding neither gives "Bad command or file name" — the search read the sectors below.' };
     }
@@ -198,7 +255,7 @@ const Explain = (() => {
             const name = document.createElement('b');
             name.textContent = T(L.zh, L.en);
             const sub = document.createElement('small');
-            sub.textContent = L.sub;
+            sub.textContent = T(LAYER_PLAIN[L.id][0], LAYER_PLAIN[L.id][1]) + ' · ' + L.sub;
             const b = document.createElement('span');
             b.className = 'ex-badge';
             b.textContent = on[L.id] ? badge(L.id, s) : '';
@@ -212,10 +269,23 @@ const Explain = (() => {
         }
         box.append(stack);
 
+        if (inf.plain) {
+            const pl = document.createElement('p');
+            pl.className = 'ex-plain';
+            pl.textContent = T(inf.plain[0], inf.plain[1]);
+            box.append(pl);
+        }
+        const det = document.createElement('details');
+        det.className = 'ex-detail';
+        det.open = detailsOpen;
+        det.addEventListener('toggle', () => { detailsOpen = det.open; try { localStorage.setItem('mydos-ex-details', detailsOpen ? '1' : '0'); } catch (e) { /* 記不住也沒關係 */ } });
+        const sm = document.createElement('summary');
+        sm.textContent = T('技術細節', 'Technical details');
         const p = document.createElement('p');
         p.className = 'ex-text';
         p.textContent = T(inf.zh, inf.en);
-        box.append(p);
+        det.append(sm, p);
+        box.append(det);
         if (s.prog && s.el !== 0 && inf.kind === 'program') {
             const e = document.createElement('p');
             e.className = 'ex-note';

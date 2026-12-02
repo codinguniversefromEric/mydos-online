@@ -63,6 +63,11 @@ static void keyboard_irq(void) {
         case 0x50: push(KEY_DOWN);  break;
         case 0x4B: push(KEY_LEFT);  break;
         case 0x4D: push(KEY_RIGHT); break;
+        case 0x47: push(KEY_HOME);  break;   // 給 EDIT 用的編輯鍵
+        case 0x4F: push(KEY_END);   break;
+        case 0x53: push(KEY_DEL);   break;
+        case 0x49: push(KEY_PGUP);  break;
+        case 0x51: push(KEY_PGDN);  break;
         }
         return;
     }
@@ -73,6 +78,7 @@ static void keyboard_irq(void) {
     case SC_CAPS:   if (!released) caps = !caps;       return;
     }
     if (!released && key == 0x3D) { push(KEY_F3); return; }   // F3：重打上一個指令
+    if (!released && key == 0x3C) { push(KEY_F2); return; }   // F2：EDIT 存檔
     if (released || key >= sizeof(keymap)) return;
 
     char c = shift ? keymap_shift[key] : keymap[key];
@@ -100,7 +106,8 @@ static void deliver(int c) {
 //  序列埠當鍵盤：網頁上的終端機（xterm.js）送來的是文字，不是 scancode。
 //  Enter 是 \r、Backspace 是 0x7F、方向鍵是「ESC [ A」這種三個字元的序列。
 // ---------------------------------------------------------------------
-static int esc_state;       // 0 = 一般、1 = 收到 ESC、2 = 收到 ESC [
+static int esc_state;       // 0 = 一般、1 = 收到 ESC、2 = 收到 ESC [、3 = ESC [ 數字 …（等 ~）
+static int esc_num;
 static int esc_age;         // ESC 之後等了幾次輪詢
 
 void keyboard_serial_poll(void) {
@@ -118,6 +125,23 @@ void keyboard_serial_poll(void) {
             case 'C': deliver(KEY_RIGHT); break;
             case 'D': deliver(KEY_LEFT);  break;
             case 'R': deliver(KEY_F3);    break;   // F3 = ESC O R
+            case 'Q': deliver(KEY_F2);    break;   // F2 = ESC O Q
+            case 'H': deliver(KEY_HOME);  break;
+            case 'F': deliver(KEY_END);   break;
+            default:
+                if (c >= '0' && c <= '9') { esc_state = 3; esc_num = c - '0'; }   // 例如 ESC [ 3 ~ = Delete
+            }
+            continue;
+        } else if (esc_state == 3) {
+            if (c >= '0' && c <= '9') { esc_num = esc_num * 10 + c - '0'; continue; }
+            esc_state = 0;
+            if (c != '~') continue;
+            switch (esc_num) {
+            case 1: case 7: deliver(KEY_HOME); break;
+            case 4: case 8: deliver(KEY_END);  break;
+            case 3: deliver(KEY_DEL);  break;
+            case 5: deliver(KEY_PGUP); break;
+            case 6: deliver(KEY_PGDN); break;
             }
             continue;
         }

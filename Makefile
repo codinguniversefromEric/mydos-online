@@ -102,6 +102,7 @@ web: mydos.iso disk.img
 	gzip -9 -c mydos.iso > web/mydos.iso.gz
 	gzip -9 -c disk.img > web/disk.img.gz
 	cp LICENSE web/LICENSE.txt
+	cp mydos.iso web/mydos.iso                  # 給想在 VirtualBox 或真電腦開機的人下載
 	cp THIRD_PARTY_NOTICES.md web/THIRD_PARTY_NOTICES.txt
 
 # 本機預覽：打開 http://localhost:8000
@@ -109,7 +110,7 @@ serve-web: web
 	cd web && python3 -m http.server 8000
 
 clean:
-	rm -rf build iso mydos.iso disk.img web/mydos.iso.gz web/disk.img.gz web/LICENSE.txt web/THIRD_PARTY_NOTICES.txt
+	rm -rf build iso mydos.iso disk.img web/mydos.iso.gz web/disk.img.gz web/LICENSE.txt web/THIRD_PARTY_NOTICES.txt web/mydos.iso
 	$(MAKE) -C user clean
 
 -include $(OBJS:.o=.d)

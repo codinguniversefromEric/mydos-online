@@ -12,6 +12,13 @@
 #define KEY_DOWN  0x81
 #define KEY_LEFT  0x82
 #define KEY_RIGHT 0x83
+#define KEY_F3    0x84
+#define KEY_HOME  0x85
+#define KEY_END   0x86
+#define KEY_DEL   0x87
+#define KEY_PGUP  0x88
+#define KEY_PGDN  0x89
+#define KEY_F2    0x8A
 
 // ---- 常用顏色（0xRRGGBB）----
 #define C_BLACK   0x000000

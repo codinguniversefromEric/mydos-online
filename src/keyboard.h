@@ -6,6 +6,12 @@
 #define KEY_LEFT  0x82
 #define KEY_RIGHT 0x83
 #define KEY_F3    0x84
+#define KEY_HOME  0x85
+#define KEY_END   0x86
+#define KEY_DEL   0x87
+#define KEY_PGUP  0x88
+#define KEY_PGDN  0x89
+#define KEY_F2    0x8A
 
 void keyboard_init(void);   // 清空控制器、註冊 IRQ1
 int  keyboard_getc(void);   // 等到有字才回傳（等待時 CPU 會休息）
