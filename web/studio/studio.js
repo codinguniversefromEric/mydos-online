@@ -331,6 +331,7 @@
     if (window.MYDOS_ON_LANG) window.MYDOS_ON_LANG(() => renderSide());
 
     // ---- 開始 ----
+    if (/[?&]embed=1/.test(location.search)) document.body.classList.add('embed');   // 在 MYDOS 桌面的視窗裡
     code.value = current.code;
     $('projname').value = current.name;
     renderGutter();

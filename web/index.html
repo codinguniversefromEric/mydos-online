@@ -41,7 +41,8 @@
 
   /* ---- 桌面 ---- */
   .desktop { position: fixed; left: 0; right: 0; top: 0; bottom: var(--taskbar); overflow: hidden; }
-  .icons { position: absolute; left: 10px; top: 12px; display: flex; flex-direction: column; gap: 16px; z-index: 1; }
+  .icons { position: absolute; left: 10px; top: 12px; bottom: 12px; display: flex; flex-direction: column; flex-wrap: wrap;
+    align-content: flex-start; gap: 14px 6px; z-index: 1; }   /* 圖示太多就換到下一欄，像 Win95 一樣 */
   .icon { width: 76px; text-align: center; color: #fff; text-decoration: none; cursor: default; user-select: none;
     background: none; border: 0; padding: 0; font: inherit; }
   .icon img, .icon .glyph { width: 36px; height: 36px; display: block; margin: 0 auto 4px; }
@@ -114,6 +115,11 @@
   .gb-tip { padding: 6px 4px 2px; font-size: 12px; }
   .gb-tip kbd { display: inline-block; padding: 0 5px; font: 12px Tahoma, sans-serif; background: var(--gray); cursor: pointer;
     border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); }
+  /* ---- App Studio（在桌面裡的視窗）---- */
+  #studio { width: min(1240px, calc(100vw - 140px)); height: calc(100% - 24px); display: flex; flex-direction: column; }
+  .studio-body { flex: 1; min-height: 0; background: #d6d9de; }
+  .studio-body iframe { width: 100%; height: 100%; border: 0; display: block; }
+
   /* ---- 解說（OS 視覺化） ---- */
   #explain { width: 400px; }
   #ex-body { background: #fff; padding: 8px 10px; height: min(70vh, 600px); overflow-y: auto; font-size: 13px; line-height: 1.5; }
@@ -177,7 +183,8 @@
   .taskbar button { font: inherit; color: #000; background: var(--gray); cursor: pointer; }
   .start { display: flex; align-items: center; gap: 4px; height: 24px; padding: 0 6px; font-weight: bold !important; }
   .start img { width: 16px; height: 16px; }
-  .task { height: 24px; padding: 0 8px; display: flex; align-items: center; gap: 5px; min-width: 0; width: 170px; text-align: left; }
+  .task { height: 24px; padding: 0 8px; display: flex; align-items: center; gap: 5px; min-width: 0; flex: 0 1 160px; text-align: left; overflow: hidden; }
+  .task .t { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .task.on { font-weight: bold; background: repeating-conic-gradient(#d4d4d4 0 25%, #eeeeee 0 50%) 0 0 / 2px 2px; }
   .task img, .task .glyph { width: 16px; height: 16px; flex: none; }
   .task span.t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -222,9 +229,9 @@
     <button class="icon" type="button" data-open="highscores">
       <span class="glyph trophy" aria-hidden="true"></span><span class="label" data-en="High Scores">排行榜</span>
     </button>
-    <a class="icon" href="studio/" target="_blank" rel="noopener">
+    <button class="icon" type="button" data-open="studio">
       <span class="glyph studio" aria-hidden="true">▲</span><span class="label" data-en="App Studio&lt;br&gt;2010">App Studio<br>2010</span>
-    </a>
+    </button>
     <a class="icon" href="https://github.com/codinguniversefromEric/mydos-online" target="_blank" rel="noopener">
       <img src="favicon.svg" alt=""><span class="label" data-en="Source&lt;br&gt;(GitHub)">原始碼<br>(GitHub)</span>
     </a>
@@ -271,7 +278,7 @@
         <kbd data-cmd="SNAKE">SNAKE</kbd> <kbd data-cmd="BLOCKS">BLOCKS</kbd> <kbd data-cmd="MINES">MINES</kbd>
         <kbd data-cmd="2048">2048</kbd> <kbd data-cmd="CODEWORD">CODEWORD</kbd> <kbd data-cmd="DEFRAG">DEFRAG</kbd> <kbd data-cmd="GAMES">GAMES</kbd> <kbd data-cmd="SCORES">SCORES</kbd><br><span data-en="Type your name when a game ends to get on the shared High Scores.">玩完輸入名字就能登上所有人共用的「排行榜」。</span></p>
       <p data-en="Open &lt;b&gt;Explain&lt;/b&gt; on the desktop: after every command it shows which layers of the OS were used, with real counts (system calls, disk sectors, memory pages) and an explanation.">打開桌面上的「<b>解說</b>」：每打一個指令，它會畫出這個指令經過了 OS 的哪幾層，附上真的計數（系統呼叫、磁區、記憶體頁）和說明。</p>
-      <p data-en="New: &lt;a href=&quot;studio/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;App Studio 2010&lt;/a&gt; — write a phone app like it's 2010, in a glossy or holo phone emulator.">新玩具：<a href="studio/" target="_blank" rel="noopener">App Studio 2010</a>，像 2010 年代一樣寫手機 App，在 Glossy 或 Holo 風格的手機模擬器裡執行。</p>
+      <p data-en="New: &lt;b&gt;App Studio 2010&lt;/b&gt; on the desktop — write a phone app like it's 2010, in a glossy or holo phone emulator.">新玩具：桌面上的 <b>App Studio 2010</b>，像 2010 年代一樣寫手機 App，在 Glossy 或 Holo 風格的手機模擬器裡執行。</p>
       <p data-en="Type &lt;code&gt;SIGN&lt;/code&gt; to leave your name and a message in the online guestbook. Everyone who boots MYDOS can read it (the Guestbook on the desktop).">輸入 <code>SIGN</code> 在線上留言簿留下你的名字和一句話，每個來開機的人都看得到（桌面上的「留言簿」）。</p>
       <p data-en="&lt;kbd&gt;↑&lt;/kbd&gt; &lt;kbd&gt;↓&lt;/kbd&gt; recall earlier commands; &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;C&lt;/kbd&gt; stops a program; &lt;code&gt;COPY CON NOTE.TXT&lt;/code&gt; lets you type a file, end with &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Z&lt;/kbd&gt; then &lt;kbd&gt;Enter&lt;/kbd&gt;."><kbd>↑</kbd> <kbd>↓</kbd> 叫回之前的指令；<kbd>Ctrl</kbd>+<kbd>C</kbd> 結束程式；<code>COPY CON NOTE.TXT</code> 打字存檔，<kbd>Ctrl</kbd>+<kbd>Z</kbd> 再 <kbd>Enter</kbd> 結束。</p>
       <p class="muted" data-en="FAT16 disk · batch files and AUTOEXEC.BAT · programs run protected in ring 3 · blue crash screen (PANIC). Changes to drive C: live only in this tab; reloading reboots. Best in desktop Chrome or Edge.&lt;br&gt;MYDOS is released under the MIT license; the virtual machine is QEMU (GPL-2.0) and the bootloader is Limine (BSD-2). &lt;a href=&quot;THIRD_PARTY_NOTICES.txt&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Licenses and source links&lt;/a&gt;">FAT16 硬碟 · 批次檔與 AUTOEXEC.BAT · 程式在 ring 3 受保護執行 · 藍色當機畫面（PANIC）。C 槽的變更只存在這個分頁；重新整理就會重開機。建議使用電腦版 Chrome 或 Edge。<br>MYDOS 以 MIT 授權釋出；虛擬機是 QEMU（GPL-2.0），開機程式是 Limine（BSD-2）。<a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">授權與原始碼連結</a></p>
@@ -288,6 +295,17 @@
     </div>
     <div id="gb-list" class="sunken">Loading… 載入中…</div>
     <div class="gb-tip" data-en="Want to sign? Type &lt;kbd data-cmd=&quot;SIGN&quot;&gt;SIGN&lt;/kbd&gt; in MYDOS. Messages show up here for every visitor. Inside MYDOS, &lt;kbd data-cmd=&quot;GUESTBOOK&quot;&gt;GUESTBOOK&lt;/kbd&gt; reads them too (ASCII only).&lt;br&gt;&lt;b&gt;Please do not post phone numbers, addresses, e-mail or other personal info;&lt;/b&gt; rude or spam messages get deleted. To remove your own message, tell us on &lt;a href=&quot;https://github.com/codinguniversefromEric/mydos-online/issues&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub Issues&lt;/a&gt;.">想留言？在 MYDOS 裡輸入 <kbd data-cmd="SIGN">SIGN</kbd>，留言會出現在這裡，所有訪客都看得到。MYDOS 裡用 <kbd data-cmd="GUESTBOOK">GUESTBOOK</kbd> 也能讀（只顯示英文）。<br><b>請勿留下電話、地址、Email 等個人資料；</b>不當或廣告留言會被刪除。想刪掉自己的留言，請到 <a href="https://github.com/codinguniversefromEric/mydos-online/issues" target="_blank" rel="noopener">GitHub Issues</a> 告訴我們。</div>
+  </section>
+  <section class="window raised hidden" id="studio" aria-label="App Studio 2010">
+    <div class="titlebar">
+      <span class="glyph studio" aria-hidden="true">▲</span>
+      <span class="name">App Studio 2010</span>
+      <button type="button" class="raised" id="studio-newtab" title="Open in a new tab" data-en-title="1">↗</button>
+      <button type="button" class="raised" data-min="studio" title="Minimize">_</button>
+      <button type="button" class="raised" title="Maximize" data-max="studio">□</button>
+      <button type="button" class="raised" data-min="studio" title="Close">×</button>
+    </div>
+    <div class="studio-body sunken"><iframe id="studio-frame" title="App Studio 2010"></iframe></div>
   </section>
   <section class="window raised hidden" id="explain" aria-label="解說">
     <div class="titlebar">
@@ -320,7 +338,7 @@
     <li><button type="button" data-open="guestbook"><span class="glyph book" aria-hidden="true"></span><span data-en="Guestbook">留言簿</span></button></li>
     <li><button type="button" data-open="explain"><span class="glyph explainico" aria-hidden="true">?</span><span data-en="Explain (see inside the OS)">解說（看 OS 裡面）</span></button></li>
     <li><button type="button" data-open="highscores"><span class="glyph trophy" aria-hidden="true"></span><span data-en="High Scores">排行榜</span></button></li>
-    <li><a href="studio/" target="_blank" rel="noopener"><span class="glyph studio" aria-hidden="true">▲</span><span data-en="App Studio 2010 (phone apps)">App Studio 2010（寫手機 App）</span></a></li>
+    <li><button type="button" data-open="studio"><span class="glyph studio" aria-hidden="true">▲</span><span data-en="App Studio 2010 (phone apps)">App Studio 2010（寫手機 App）</span></button></li>
     <li><a href="https://github.com/codinguniversefromEric/mydos-online" target="_blank" rel="noopener"><img src="favicon.svg" alt=""><span data-en="Source code (GitHub)">原始碼（GitHub）</span></a></li>
     <li><a href="https://github.com/codinguniversefromEric/mydos-online/tree/main/docs" data-href-en="https://github.com/codinguniversefromEric/mydos-online/tree/main/docs/en" target="_blank" rel="noopener"><span class="glyph" aria-hidden="true"></span><span data-en="Tutorials">教學文件</span></a></li>
     <li><a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener"><span class="glyph" aria-hidden="true"></span><span data-en="Licenses &amp; notices">授權與第三方聲明</span></a></li>
@@ -334,6 +352,7 @@
   <button type="button" class="task raised on" data-task="mydos"><img src="favicon.svg" alt=""><span class="t">MYDOS Prompt</span></button>
   <button type="button" class="task raised" data-task="readme"><span class="glyph" aria-hidden="true"></span><span class="t">README.TXT</span></button>
   <button type="button" class="task raised" data-task="guestbook"><span class="glyph book" aria-hidden="true"></span><span class="t" data-en="Guestbook">留言簿</span></button>
+  <button type="button" class="task raised" data-task="studio"><span class="glyph studio" aria-hidden="true">▲</span><span class="t">App Studio</span></button>
   <button type="button" class="task raised" data-task="explain"><span class="glyph explainico" aria-hidden="true">?</span><span class="t" data-en="Explain">解說</span></button>
   <button type="button" class="task raised" data-task="highscores"><span class="glyph trophy" aria-hidden="true"></span><span class="t" data-en="High Scores">排行榜</span></button>
   <button type="button" class="lang raised" id="langbtn" title="中文 / English">EN</button>
@@ -342,6 +361,12 @@
 
 <!-- 必須放在網站根目錄：Service Worker 只能管自己所在資料夾以下的網頁 -->
 <script src="coi-serviceworker.js"></script>
+<script>
+  // App Studio 的「在新分頁開啟」
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('studio-newtab').addEventListener('click', (e) => { e.stopPropagation(); window.open('studio/', '_blank', 'noopener'); });
+  });
+</script>
 <script src="vendor/xterm.js"></script>
 <script src="vendor/xterm-pty.js"></script>
 <!-- ?v=__BUILD__：部署時換成 commit 編號，瀏覽器就不會拿快取裡的舊檔 -->
@@ -373,6 +398,11 @@
   }
   function showWin(id) {
     const w = win(id);
+    if (id === 'studio') {                                    // App Studio：第一次打開才載入
+      const f = document.getElementById('studio-frame');
+      if (!f.getAttribute('src')) f.src = 'studio/?embed=1';
+      if (!w.dataset.placed) { w.classList.remove('hidden'); w.style.left = Math.max(0, (desk.clientWidth - w.offsetWidth) / 2) + 'px'; w.style.top = '8px'; w.dataset.placed = '1'; }
+    }
     if (!w.dataset.placed && (id === 'guestbook' || id === 'highscores' || id === 'explain')) {   // 第一次打開：放在畫面右邊
       w.classList.remove('hidden');
       w.style.left = Math.max(0, desk.clientWidth - w.offsetWidth - 24) + 'px';
@@ -474,7 +504,8 @@
       return;
     }
     const narrow = desk.clientWidth < 640;
-    const leftPad = narrow ? 4 : 96;                      // 左邊留給桌面圖示
+    const icons = document.querySelector('.icons');
+    const leftPad = narrow ? 4 : icons.offsetWidth + 20;  // 左邊留給桌面圖示（圖示多了會變兩欄）
     const availW = desk.clientWidth - leftPad - 8;
     const availH = desk.clientHeight - 8;
     mydos.style.transform = '';
