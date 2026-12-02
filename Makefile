@@ -72,7 +72,14 @@ build/BOOK.TXT:
 	head -c 32768 /dev/zero | tr '\000' '\032' >> $@
 	truncate -s 32768 $@
 
-disk.img: user-programs build/BOOK.TXT $(shell find disk -type f 2>/dev/null)
+# 排行榜：同樣的做法，8 KB 預留檔（見 web/scores.js）
+build/SCORES.TXT:
+	@mkdir -p build
+	printf 'MYDOS HIGH SCORES - finish a game on the web version to get listed\n==================================================================\n(Scores from every visitor appear here on the web version.)\n\n' > $@
+	head -c 8192 /dev/zero | tr '\000' '\032' >> $@
+	truncate -s 8192 $@
+
+disk.img: user-programs build/BOOK.TXT build/SCORES.TXT $(shell find disk -type f 2>/dev/null)
 	rm -f $@
 	mkfs.fat -F 16 -n MYDOS -C $@ 32768 >/dev/null
 	mcopy -s -i $@ disk/* ::/
@@ -80,6 +87,7 @@ disk.img: user-programs build/BOOK.TXT $(shell find disk -type f 2>/dev/null)
 	mcopy -o -i $@ user/build/*.EXE ::/BIN/ </dev/null
 	mmd -i $@ ::/GUEST </dev/null
 	mcopy -o -i $@ build/BOOK.TXT ::/GUEST/BOOK.TXT </dev/null
+	mcopy -o -i $@ build/SCORES.TXT ::/GUEST/SCORES.TXT </dev/null
 
 # -rtc base=localtime：讓 RTC 顯示本地時間（台灣時間），不是 UTC
 run: mydos.iso disk.img

@@ -29,6 +29,22 @@ void color(uint32_t fg, uint32_t bg)     { SC2(SYS_COLOR, fg, bg); }
 int  screen_cols(void)                   { return (uint64_t)SC0(SYS_SCREEN) >> 32; }
 int  screen_rows(void)                   { return SC0(SYS_SCREEN) & 0xFFFFFFFF; }
 void gotoxy(int col, int row)            { SC2(SYS_GOTO, col, row); }
+int  submit_score(const char *game, const char *name, int score) { return syscall3(SYS_SCORE, (int64_t)game, (int64_t)name, score); }
+
+// 遊戲結束時問名字，送上線上排行榜（只有網頁版收得到；本機版送了也沒人接）
+void ask_online_score(const char *game, int score) {
+    if (score <= 0) return;
+    char name[17];
+    while (pollkey() >= 0) {}                    // 遊戲中多按的鍵不要算進名字
+    print("Online high scores (web version) - your name, Enter to skip: ");
+    int n = readline(name, sizeof(name));
+    while (n > 0 && name[n - 1] == ' ') name[--n] = 0;
+    char *p = name;
+    while (*p == ' ') p++;
+    if (!*p) { print("Skipped.\n"); return; }
+    print(submit_score(game, p, score) == 0 ? "Sent! Open the High Scores window on the web page.\n"
+                                            : "Could not send.\n");
+}
 
 // =====================================================================
 //  程式進入點：核心把 argc 放 rdi、argv 放 rsi，跟一般函式呼叫一樣

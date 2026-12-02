@@ -45,6 +45,8 @@ void  color(uint32_t fg, uint32_t bg);
 int   screen_cols(void);
 int   screen_rows(void);
 void  gotoxy(int col, int row);
+int   submit_score(const char *game, const char *name, int score);   // 線上排行榜（網頁版）
+void  ask_online_score(const char *game, int score);                 // 問名字再送出；分數 0 就不問
 
 // ---- 輸出 ----
 void  putchar(char c);

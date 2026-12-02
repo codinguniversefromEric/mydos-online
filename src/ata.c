@@ -1,3 +1,4 @@
+#include "timer.h"
 #include "ata.h"
 #include "io.h"
 #include "string.h"
@@ -29,12 +30,18 @@ static char model[41];
 // 讀 4 次控制暫存器 ≈ 400 ns，讓硬碟有時間更新狀態
 static void delay400(void) { for (int i = 0; i < 4; i++) inb(ATA_CTRL); }
 
+// 逾時用「時間」算，不用「次數」算：網頁版的 QEMU（WebAssembly）很慢，
+// 瀏覽器忙的時候，硬碟完成一次讀取可能要好幾毫秒，數一百萬次會誤判成故障。
+// 等到 5 秒（PIT 每 10 ms 一個 tick）；萬一中斷還沒開、tick 不會動，也有次數上限保底。
 static int wait_ready(int need_drq) {
-    for (int i = 0; i < 1000000; i++) {
+    uint64_t start = timer_ticks();
+    for (uint64_t i = 0; i < 200000000ULL; i++) {
         uint8_t st = inb(ATA_CMD);
-        if (st & ST_BSY) continue;
-        if (st & (ST_ERR | ST_DF)) return -1;
-        if (!need_drq || (st & ST_DRQ)) return 0;
+        if (!(st & ST_BSY)) {
+            if (st & (ST_ERR | ST_DF)) return -1;
+            if (!need_drq || (st & ST_DRQ)) return 0;
+        }
+        if (timer_ticks() - start > 5 * TIMER_HZ) break;
     }
     return -1;   // 逾時
 }

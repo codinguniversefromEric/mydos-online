@@ -143,6 +143,8 @@ again:
     while (pollkey() >= 0) {}                     // 丟掉撞牆時還按著的鍵
     color(C_GRAY, C_BLACK);                       // 清空之後才顯示提示：看到提示時按的鍵一定收得到
     gotoxy(OX, OY + H + 3);
+    ask_online_score("SNAKE", score);
+    gotoxy(OX, OY + H + 4);
     print("Press R to play again, any other key to quit");
     int k = getkey();
     if (k == 'r' || k == 'R') goto again;

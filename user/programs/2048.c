@@ -8,7 +8,7 @@
 #define OX 4
 #define OY 4
 
-static int g[N][N], score, best, reached;
+static int g[N][N], score, best, reached, asked;
 
 // MYDOS 自己的配色：DOS 16 色調色盤，從冷色一路走到熱色，越大越亮。
 // 每格的最後一行用暗一階的顏色，做出 Win95 按鈕那種立體感。
@@ -130,7 +130,7 @@ int main(void) {
     srand((uint32_t)ticks());
 again:
     for (int r = 0; r < N; r++) for (int c = 0; c < N; c++) g[r][c] = 0;
-    score = 0; reached = 0;
+    score = 0; reached = 0; asked = 0;
     color(C_GRAY, C_BLACK);
     cls();
     gotoxy(OX, OY + N * (CH + 1));
@@ -155,7 +155,12 @@ again:
                 if (g[r][c] >= 2048 && !reached) { reached = 1; message("2048 reached. Keep pushing?", C_GREEN); }
         draw();
         if (!can_move()) {
-            message("No more moves. R to restart, Q to quit", C_RED);
+            message("No more moves.", C_RED);
+            color(C_GRAY, C_BLACK);
+            gotoxy(OX, OY + N * (CH + 1) + 1);
+            ask_online_score("2048", score);
+            asked = 1;                               // 已經問過了，離開時不要再問一次
+            message("R to restart, Q to quit", C_RED);
             for (;;) {
                 k = getkey();
                 if (k == 'r' || k == 'R') goto again;
@@ -167,5 +172,6 @@ quit:
     color(C_GRAY, C_BLACK);
     cls();
     printf("Thanks for playing 2048! Score %d, best %d.\n", score, best);
+    if (!asked) ask_online_score("2048", score); // 2048 常常玩到一半就離開，離開時也可以上榜
     return 0;
 }

@@ -27,6 +27,7 @@ Module['mainScriptUrlOrBlob'] = new URL('qemu/out.js', document.baseURI).href;
 
 // 留言簿：一開始就去抓，跟下載 QEMU 同時進行，不拖慢開機
 const guestbookReady = (typeof Guestbook !== 'undefined') ? Guestbook.load() : Promise.resolve([]);
+const scoresReady = (typeof Scores !== 'undefined') ? Scores.load() : Promise.resolve();
 
 Module['preRun'] = Module['preRun'] || [];
 Module['preRun'].push(function (mod) {
@@ -47,6 +48,10 @@ Module['preRun'].push(function (mod) {
                 if (name === 'disk.img' && typeof Guestbook !== 'undefined') {
                     await guestbookReady;
                     Guestbook.patchDisk(bytes);         // 把線上留言填進 C:\GUEST\BOOK.TXT
+                }
+                if (name === 'disk.img' && typeof Scores !== 'undefined') {
+                    await scoresReady;
+                    Scores.patchDisk(bytes);            // 把排行榜填進 C:\GUEST\SCORES.TXT
                 }
                 Module['FS_createPath']('/', 'mydos', true, true);
                 Module['FS_createDataFile']('/mydos', name, bytes, true, true, true);

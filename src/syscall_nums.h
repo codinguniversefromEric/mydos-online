@@ -19,6 +19,7 @@
 #define SYS_COLOR    14    // color(fg_rgb, bg_rgb)
 #define SYS_SCREEN   15    // screen()              回傳 (欄數 << 32) | 列數
 #define SYS_GOTO     16    // gotoxy(col, row)
+#define SYS_SCORE    17    // submit_score(game, name, score)  網頁版：送上線上排行榜
 
 #define MYDOS_O_READ  0
 #define MYDOS_O_WRITE 1

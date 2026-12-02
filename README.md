@@ -128,6 +128,7 @@ docs/               每個里程碑的教學
 | [網頁版](docs/web-tutorial.md) | v1.0 | 序列埠鍵盤、ANSI 跳脫碼、QEMU Wasm、GitHub Pages |
 | [遊戲](docs/games-tutorial.md) | v1.0 | 遊戲迴圈、非阻塞輸入、只重畫變動的格子、方塊位元遮罩、展開演算法 |
 | [留言簿](docs/guestbook-setup.md) | v1.0 | OSC 跳脫序列、就地修改磁碟映像、Supabase 與 Row Level Security |
+| [排行榜](docs/highscores-tutorial.md) | v1.0 | 新的系統呼叫、核心過濾使用者輸入、資料庫 check 限制、誠實面對防作弊 |
 
 每個里程碑都是一個 git commit，可以用 `git log` 和 `git show` 看每一步改了什麼。
 

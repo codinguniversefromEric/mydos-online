@@ -114,6 +114,22 @@
   .gb-tip { padding: 6px 4px 2px; font-size: 12px; }
   .gb-tip kbd { display: inline-block; padding: 0 5px; font: 12px Tahoma, sans-serif; background: var(--gray); cursor: pointer;
     border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); }
+  /* ---- 排行榜 ---- */
+  #highscores { width: 300px; }
+  .hs-tabs { display: flex; gap: 2px; padding: 4px 2px 0; }
+  .hs-tabs button { font: inherit; padding: 2px 10px; background: var(--gray); cursor: pointer; border: 2px solid;
+    border-color: var(--hi) var(--lo) var(--gray) var(--hi); margin-bottom: -2px; }
+  .hs-tabs button.on { font-weight: bold; position: relative; z-index: 1; padding-bottom: 4px; }
+  #hs-list { background: #fff; padding: 6px 10px; height: min(40vh, 300px); overflow-y: auto; font-size: 13px; }
+  #hs-list table { width: 100%; border-collapse: collapse; }
+  #hs-list td { padding: 3px 4px; border-bottom: 1px dotted var(--dark); }
+  #hs-list td:first-child { width: 2.2em; color: #555; }
+  #hs-list td:last-child { text-align: right; font-family: Consolas, "Courier New", monospace; }
+  #hs-list tr:nth-child(-n+3) td:nth-child(2) { font-weight: bold; color: var(--navy); }
+  #hs-list tr.mine td { background: #ffffc0; }
+  .window.max #hs-list { flex: 1; height: auto; }
+  .trophy { background: #ffd75e !important; border-color: #7a4b00 !important; border-radius: 0 0 6px 6px; }
+  .trophy::before { display: none; }
   .book { background: #ffd75e !important; border-color: #000 !important; }
   .book::before { background: #7a4b00 !important; box-shadow: none !important; top: 0 !important; bottom: 0; left: 22% !important; right: auto !important; width: 2px; height: auto !important; }
 
@@ -148,7 +164,7 @@
   @media (max-width: 640px) {
     .icons { display: none; }
     .task { width: auto; flex: 1; }
-    #readme, #guestbook { width: calc(100vw - 16px); }
+    #readme, #guestbook, #highscores { width: calc(100vw - 16px); }
   }
 </style>
 </head>
@@ -161,6 +177,9 @@
     </button>
     <button class="icon" type="button" data-open="guestbook">
       <span class="glyph book" aria-hidden="true"></span><span class="label">留言簿</span>
+    </button>
+    <button class="icon" type="button" data-open="highscores">
+      <span class="glyph trophy" aria-hidden="true"></span><span class="label">排行榜</span>
     </button>
     <a class="icon" href="https://github.com/codinguniversefromEric/mydos-online" target="_blank" rel="noopener">
       <img src="favicon.svg" alt=""><span class="label">原始碼<br>(GitHub)</span>
@@ -206,7 +225,7 @@
         <kbd data-cmd="MEM">MEM</kbd> <kbd data-cmd="TIME">TIME</kbd> <kbd data-cmd="SIGN">SIGN</kbd></p>
       <p>遊戲（方向鍵操作，Q 離開）：<br>
         <kbd data-cmd="SNAKE">SNAKE</kbd> <kbd data-cmd="BLOCKS">BLOCKS</kbd> <kbd data-cmd="MINES">MINES</kbd>
-        <kbd data-cmd="2048">2048</kbd> <kbd data-cmd="GAMES">GAMES</kbd></p>
+        <kbd data-cmd="2048">2048</kbd> <kbd data-cmd="GAMES">GAMES</kbd> <kbd data-cmd="SCORES">SCORES</kbd><br>玩完輸入名字就能登上所有人共用的「排行榜」。</p>
       <p>輸入 <code>SIGN</code> 在線上留言簿留下你的名字和一句話，每個來開機的人都看得到（桌面上的「留言簿」）。</p>
       <p><kbd>↑</kbd> <kbd>↓</kbd> 叫回之前的指令；<kbd>Ctrl</kbd>+<kbd>C</kbd> 結束程式；<code>COPY CON NOTE.TXT</code> 打字存檔，<kbd>Ctrl</kbd>+<kbd>Z</kbd> 再 <kbd>Enter</kbd> 結束。</p>
       <p class="muted">FAT16 硬碟 · 批次檔與 AUTOEXEC.BAT · 程式在 ring 3 受保護執行 · 藍色當機畫面（PANIC）。C 槽的變更只存在這個分頁；重新整理就會重開機。建議使用電腦版 Chrome 或 Edge。<br>MYDOS 以 MIT 授權釋出；虛擬機是 QEMU（GPL-2.0），開機程式是 Limine（BSD-2）。<a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">授權與原始碼連結</a></p>
@@ -222,7 +241,19 @@
       <button type="button" class="raised" data-min="guestbook" title="Close">×</button>
     </div>
     <div id="gb-list" class="sunken">載入中…</div>
-    <div class="gb-tip">想留言？在 MYDOS 裡輸入 <kbd data-cmd="SIGN">SIGN</kbd>，留言會出現在這裡，所有訪客都看得到。MYDOS 裡用 <kbd data-cmd="GUESTBOOK">GUESTBOOK</kbd> 也能讀（只顯示英文）。</div>
+    <div class="gb-tip">想留言？在 MYDOS 裡輸入 <kbd data-cmd="SIGN">SIGN</kbd>，留言會出現在這裡，所有訪客都看得到。MYDOS 裡用 <kbd data-cmd="GUESTBOOK">GUESTBOOK</kbd> 也能讀（只顯示英文）。<br><b>請勿留下電話、地址、Email 等個人資料；</b>不當或廣告留言會被刪除。想刪掉自己的留言，請到 <a href="https://github.com/codinguniversefromEric/mydos-online/issues" target="_blank" rel="noopener">GitHub Issues</a> 告訴我們。</div>
+  </section>
+  <section class="window raised hidden" id="highscores" aria-label="排行榜">
+    <div class="titlebar">
+      <span class="glyph trophy" aria-hidden="true"></span>
+      <span class="name">HIGH SCORES - 排行榜</span>
+      <button type="button" class="raised" data-min="highscores" title="Minimize">_</button>
+      <button type="button" class="raised" title="Maximize" data-max="highscores">□</button>
+      <button type="button" class="raised" data-min="highscores" title="Close">×</button>
+    </div>
+    <div class="hs-tabs"><button type="button" data-game="SNAKE" class="on">SNAKE</button><button type="button" data-game="BLOCKS">BLOCKS</button><button type="button" data-game="2048">2048</button></div>
+    <div id="hs-list" class="sunken">載入中…</div>
+    <div class="gb-tip">玩完 <kbd data-cmd="SNAKE">SNAKE</kbd> <kbd data-cmd="BLOCKS">BLOCKS</kbd> <kbd data-cmd="2048">2048</kbd> 輸入名字就會上榜。MYDOS 裡打 <kbd data-cmd="SCORES">SCORES</kbd> 也看得到（開機時的排名）。名字請勿用真實個資。</div>
   </section>
 </main>
 
@@ -231,6 +262,7 @@
   <ul>
     <li><button type="button" data-open="readme"><span class="glyph" aria-hidden="true"></span>README.TXT</button></li>
     <li><button type="button" data-open="guestbook"><span class="glyph book" aria-hidden="true"></span>留言簿</button></li>
+    <li><button type="button" data-open="highscores"><span class="glyph trophy" aria-hidden="true"></span>排行榜</button></li>
     <li><a href="https://github.com/codinguniversefromEric/mydos-online" target="_blank" rel="noopener"><img src="favicon.svg" alt="">原始碼（GitHub）</a></li>
     <li><a href="https://github.com/codinguniversefromEric/mydos-online/tree/main/docs" target="_blank" rel="noopener"><span class="glyph" aria-hidden="true"></span>教學文件</a></li>
     <li><a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener"><span class="glyph" aria-hidden="true"></span>授權與第三方聲明</a></li>
@@ -244,6 +276,7 @@
   <button type="button" class="task raised on" data-task="mydos"><img src="favicon.svg" alt=""><span class="t">MYDOS Prompt</span></button>
   <button type="button" class="task raised" data-task="readme"><span class="glyph" aria-hidden="true"></span><span class="t">README.TXT</span></button>
   <button type="button" class="task raised" data-task="guestbook"><span class="glyph book" aria-hidden="true"></span><span class="t">留言簿</span></button>
+  <button type="button" class="task raised" data-task="highscores"><span class="glyph trophy" aria-hidden="true"></span><span class="t">排行榜</span></button>
   <div class="tray sunken" id="clock">--:--</div>
 </footer>
 
@@ -253,6 +286,7 @@
 <script src="vendor/xterm-pty.js"></script>
 <script src="guestbook-config.js"></script>
 <script src="guestbook.js"></script>
+<script src="scores.js"></script>
 <script src="mydos-boot.js"></script>
 <script src="qemu/load-rom.js"></script>
 <script>
@@ -458,6 +492,14 @@
 
     // SIGN：MYDOS 從序列埠送出「ESC ] 7777 ; SIGN ; 名字 ; 留言 BEL」，在這裡攔截並存進線上留言簿
     term.parser.registerOscHandler(7777, (data) => {
+      if (data.startsWith('SCORE;')) {
+        const [game, name, score] = data.slice(6).split(';');
+        Scores.submit(game, name, score).then((res) => {
+          showStatus(res.text, !res.ok);
+          if (res.ok) setLed('on');
+        });
+        return true;
+      }
       if (!data.startsWith('SIGN;')) return false;
       const rest = data.slice(5), cut = rest.indexOf(';');
       if (cut < 0) return true;

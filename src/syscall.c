@@ -9,6 +9,7 @@
 #include "shell.h"
 #include "mm.h"
 #include "string.h"
+#include "serial.h"
 
 // =====================================================================
 //  系統呼叫：程式執行 int 0x80，CPU 切到 ring 0 跳進 syscall_entry。
@@ -132,6 +133,30 @@ static void close_all(void) {
 }
 
 // ---------------------------------------------------------------------
+// 從程式的記憶體複製字串，只留安全的字元（給網頁的 OSC 序列用：不能有 ; 和控制字元）
+static int copy_user_word(const char *u, char *dst, int max) {
+    int n = 0;
+    for (; n < max; n++) {
+        if (!user_ptr_ok(u + n, 1)) return -1;
+        char c = u[n];
+        if (!c) break;
+        dst[n] = (c < 32 || c > 126 || c == ';') ? '_' : c;
+    }
+    dst[n] = 0;
+    return n;
+}
+
+// 排行榜：核心不存分數，只從序列埠送出「ESC ] 7777 ; SCORE ; 遊戲 ; 名字 ; 分數 BEL」，
+// 網頁版的 index.html 會攔截並送到 Supabase。本機版沒有人接收，什麼事都不會發生。
+static int64_t sys_score(const char *ugame, const char *uname, int64_t score) {
+    char game[13], name[17], buf[80];
+    if (copy_user_word(ugame, game, 12) <= 0 || copy_user_word(uname, name, 16) <= 0) return -1;
+    if (score <= 0 || score > 99999999) return -1;
+    ksnprintf(buf, sizeof(buf), "\x1b]7777;SCORE;%s;%s;%d\x07", game, name, (int)score);
+    serial_puts(buf);
+    return 0;
+}
+
 static int64_t sys_readline(char *buf, uint64_t max) {
     if (!max || !user_ptr_ok(buf, max)) return -1;
     uint64_t len = 0;
@@ -181,6 +206,7 @@ void syscall_dispatch(struct regs *r) {
     case SYS_COLOR:    term_set_color((uint32_t)a, (uint32_t)b); break;
     case SYS_SCREEN:   ret = ((int64_t)term_cols() << 32) | (uint32_t)term_rows(); break;
     case SYS_GOTO:     term_goto((int)a, (int)b); break;
+    case SYS_SCORE:    ret = sys_score((const char *)a, (const char *)b, (int64_t)c); break;
     default:           ret = -1;
     }
     r->rax = ret;

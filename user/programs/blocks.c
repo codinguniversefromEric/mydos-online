@@ -211,6 +211,9 @@ again:
     while (pollkey() >= 0) {}                     // 清空之後才顯示提示
     color(AMBER_MID, C_BLACK);
     gotoxy(OX, OY + BH + 2);
+    ask_online_score("BLOCKS", score);
+    color(AMBER_MID, C_BLACK);
+    gotoxy(OX, OY + BH + 3);
     print("R = run again, any other key = exit");
     {
         int k = getkey();

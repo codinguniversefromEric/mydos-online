@@ -191,7 +191,9 @@ static void cmd_sign(char *args) {
     (void)args;
     char name[21], msg[121];
     kprintf("Leave a message in the MYDOS guestbook. Everyone visiting the web\n"
-            "version can read it, so please be nice. (Ctrl+C to cancel)\n\n");
+            "version can read it, so please be nice. Do not post personal info\n"
+            "(phone, address, e-mail). Rude or spam messages get deleted.\n"
+            "(Ctrl+C to cancel)\n\n");
     kprintf("Your name: ");
     if (read_line(name, 20) == 0) { kprintf("Cancelled.\n"); return; }
     for (char *p = name; *p; p++) if (*p == ';') *p = ',';   // ; 是給網頁的分隔符號

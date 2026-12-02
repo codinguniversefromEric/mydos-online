@@ -10,4 +10,5 @@ ECHO   GUESS      Guess the number from 1 to 100
 ECHO   LIFE       Conway's Game of Life (just watch)
 ECHO.
 ECHO   Type a name to play. Q or Esc quits any game.
+ECHO   SCORES shows the online high scores (web version).
 ECHO.

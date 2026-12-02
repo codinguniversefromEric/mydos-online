@@ -7,7 +7,9 @@
 ```text
 C:\>SIGN
 Leave a message in the MYDOS guestbook. Everyone visiting the web
-version can read it, so please be nice. (Ctrl+C to cancel)
+version can read it, so please be nice. Do not post personal info
+(phone, address, e-mail). Rude or spam messages get deleted.
+(Ctrl+C to cancel)
 
 Your name: Ada
 Message:   Booted it on my laptop. Nice work!
@@ -73,7 +75,7 @@ MYDOS 的 `SIGN` 送出 `ESC ] 7777 ; SIGN ; 名字 ; 留言 BEL`，網頁用 xt
 
 網頁裡的 Supabase 金鑰本來就是公開的，每個訪客的瀏覽器都看得到。安全性靠的是上面這些資料庫規則，不是把金鑰藏起來。
 
-**還是要做的事：** 這是公開留言簿，難免會有人亂寫。到 Supabase 的 **Table Editor → guestbook** 就能刪除不想要的留言。
+**還是要做的事：** 這是公開留言簿，難免會有人亂寫。到 Supabase 的 **Table Editor → guestbook** 就能刪除不想要的留言。`SIGN` 和網頁的留言簿視窗都會提醒訪客不要留個人資料；有人想刪掉自己的留言，請他到 GitHub Issues 告訴你，你再到後台刪除。
 
 ## 設定步驟（大約 5 分鐘）
 
@@ -120,6 +122,10 @@ window.MYDOS_GUESTBOOK = {
 | `could not send (HTTP 400)` | 留言太長或含不允許的字元 |
 | 留言送得出去，重新整理卻看不到 | 讀取的 select 權限沒設好，重新執行一次 SQL |
 | 中文在 MYDOS 裡顯示成 `?` | 正常：MYDOS 的字型只有 ASCII，中文請看桌面的「留言簿」視窗 |
+
+### 5. 排行榜（選用，跟留言簿共用同一個專案）
+
+SNAKE、BLOCKS、2048 玩完會問名字，送上線上排行榜。要開啟它，只要在 **SQL Editor** 再貼上 `docs/sql/scores.sql` 按 **Run**，網址和金鑰不用改。原理見 `docs/highscores-tutorial.md`。
 
 ## 練習題
 
