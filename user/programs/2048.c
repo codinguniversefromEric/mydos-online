@@ -10,29 +10,30 @@
 
 static int g[N][N], score, best, reached;
 
+// MYDOS 自己的配色：DOS 16 色調色盤，從冷色一路走到熱色，越大越亮。
+// 每格的最後一行用暗一階的顏色，做出 Win95 按鈕那種立體感。
+static int tile_level(int v) { int n = 0; while (v > 1) { v >>= 1; n++; } return n; }   // 2→1, 4→2 …
+
 static uint32_t tile_bg(int v) {
-    switch (v) {
-    case 0:    return 0x3A3A3A;
-    case 2:    return 0xEEE4DA;
-    case 4:    return 0xEDE0C8;
-    case 8:    return 0xF2B179;
-    case 16:   return 0xF59563;
-    case 32:   return 0xF67C5F;
-    case 64:   return 0xF65E3B;
-    case 128:  return 0xEDCF72;
-    case 256:  return 0xEDCC61;
-    case 512:  return 0xEDC850;
-    case 1024: return 0xEDC53F;
-    default:   return 0xEDC22E;
-    }
+    static const uint32_t pal[12] = {
+        0x202040,                                   // 空格：深藍灰
+        0x0000AA, 0x0055AA, 0x00AAAA, 0x00AA55,     // 2 4 8 16：藍 → 青 → 綠
+        0x55AA00, 0xAAAA00, 0xAA5500, 0xAA0000,     // 32 64 128 256：黃綠 → 黃 → 褐 → 紅
+        0xAA00AA, 0xFF55FF, 0xFFFFFF,               // 512 1024 2048+：紫 → 粉紅 → 白
+    };
+    int n = tile_level(v);
+    return pal[n > 11 ? 11 : n];
 }
+
+static uint32_t darker(uint32_t c) { return (c >> 1) & 0x7F7F7F; }
 
 static void draw(void) {
     char line[CW + 1];
     for (int r = 0; r < N; r++)
         for (int c = 0; c < N; c++) {
             int v = g[r][c];
-            color(v <= 4 ? 0x776E65 : C_WHITE, tile_bg(v));
+            uint32_t bg = tile_bg(v);
+            uint32_t fg = (tile_level(v) >= 10) ? C_BLACK : C_WHITE;
             for (int k = 0; k < CH; k++) {
                 memset(line, ' ', CW);                       // 先填滿空白
                 line[CW] = 0;
@@ -40,14 +41,17 @@ static void draw(void) {
                     char num[8];
                     int n = snprintf(num, sizeof(num), "%d", v);
                     memcpy(line + (CW - n) / 2, num, n);
+                } else if (k == 0 && v) {
+                    line[0] = '*';                           // 左上角小星號
                 }
+                color(fg, k == CH - 1 ? darker(bg) : bg);
                 gotoxy(OX + c * (CW + 1), OY + r * (CH + 1) + k);
                 print(line);
             }
         }
-    color(C_YELLOW, C_BLACK);
+    color(0x55FFFF, C_BLACK);
     gotoxy(OX, 1);
-    printf("2048     Score %-7d Best %-7d", score, best);
+    printf("2048 :: MYDOS edition   SCORE %-7d  TOP %-7d", score, best);
     gotoxy(0, OY + N * (CH + 1) + 2);
 }
 
@@ -132,7 +136,7 @@ again:
     gotoxy(OX, OY + N * (CH + 1));
     print("Arrows/WASD slide   R restart   Q quit");
     add_tile(); add_tile();
-    message("Join the numbers to get 2048!", C_GRAY);
+    message("Arrows push every tile. Twins merge.", C_GRAY);
     draw();
 
     for (;;) {
@@ -148,7 +152,7 @@ again:
         if (score > best) best = score;
         for (int r = 0; r < N; r++)
             for (int c = 0; c < N; c++)
-                if (g[r][c] >= 2048 && !reached) { reached = 1; message("YOU MADE 2048! Keep going?", C_GREEN); }
+                if (g[r][c] >= 2048 && !reached) { reached = 1; message("2048 reached. Keep pushing?", C_GREEN); }
         draw();
         if (!can_move()) {
             message("No more moves. R to restart, Q to quit", C_RED);

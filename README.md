@@ -130,3 +130,7 @@ docs/               每個里程碑的教學
 | [留言簿](docs/guestbook-setup.md) | v1.0 | OSC 跳脫序列、就地修改磁碟映像、Supabase 與 Row Level Security |
 
 每個里程碑都是一個 git commit，可以用 `git log` 和 `git show` 看每一步改了什麼。
+
+## 授權
+
+MYDOS 以 [MIT 授權](LICENSE) 釋出。開機程式 Limine（BSD-2）、網頁版的 QEMU（GPL-2.0）、xterm.js 等第三方元件各自保有原授權，全文與原始碼連結見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

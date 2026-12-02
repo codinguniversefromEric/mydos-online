@@ -50,7 +50,7 @@ mydos.iso: $(KERNEL) limine.conf | limine
 	rm -rf iso
 	mkdir -p iso/boot/limine iso/EFI/BOOT
 	cp $(KERNEL) iso/boot/kernel.elf
-	cp limine.conf iso/boot/limine/
+	cp limine.conf limine/LICENSE iso/boot/limine/
 	cp limine/limine-bios.sys limine/limine-bios-cd.bin limine/limine-uefi-cd.bin iso/boot/limine/
 	cp limine/BOOTX64.EFI iso/EFI/BOOT/
 	xorriso -as mkisofs -R -J -b boot/limine/limine-bios-cd.bin -no-emul-boot \
@@ -93,13 +93,15 @@ web: mydos.iso disk.img
 	bash tools/fetch-qemu-wasm.sh
 	gzip -9 -c mydos.iso > web/mydos.iso.gz
 	gzip -9 -c disk.img > web/disk.img.gz
+	cp LICENSE web/LICENSE.txt
+	cp THIRD_PARTY_NOTICES.md web/THIRD_PARTY_NOTICES.txt
 
 # 本機預覽：打開 http://localhost:8000
 serve-web: web
 	cd web && python3 -m http.server 8000
 
 clean:
-	rm -rf build iso mydos.iso disk.img web/mydos.iso.gz web/disk.img.gz
+	rm -rf build iso mydos.iso disk.img web/mydos.iso.gz web/disk.img.gz web/LICENSE.txt web/THIRD_PARTY_NOTICES.txt
 	$(MAKE) -C user clean
 
 -include $(OBJS:.o=.d)

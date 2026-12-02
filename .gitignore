@@ -8,3 +8,5 @@ user/build/
 web/qemu/
 web/mydos.iso.gz
 web/disk.img.gz
+web/LICENSE.txt
+web/THIRD_PARTY_NOTICES.txt
