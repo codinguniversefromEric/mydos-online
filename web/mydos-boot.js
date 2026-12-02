@@ -34,7 +34,9 @@ Module['preRun'].push(function (mod) {
     const files = ['mydos.iso', 'disk.img'];
     for (const name of files) {
         Module['addRunDependency']('mydos:' + name);
-        fetch(name + '.gz')
+        // no-cache：每次都問伺服器檔案有沒有變（沒變只回 304，幾乎不花時間）。
+        // 不然 GitHub Pages 的 10 分鐘快取會讓新網頁配上舊磁碟，新程式就找不到
+        fetch(name + '.gz', { cache: 'no-cache' })
             .then((r) => {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
                 const unzipped = r.body.pipeThrough(new DecompressionStream('gzip'));
