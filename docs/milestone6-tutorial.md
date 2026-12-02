@@ -1,5 +1,7 @@
 # MYDOS 教學：里程碑 6 — 硬碟與 FAT16 檔案系統
 
+**中文** | [English](en/milestone6-tutorial.md)
+
 ## 目標與成果
 
 這是讓 MYDOS 真正像 DOS 的里程碑：有一顆 C 槽，可以列目錄、看檔案、建資料夾、複製、刪除。完成後版本號是 v0.6。

@@ -1,5 +1,7 @@
 # MYDOS 教學：里程碑 2 — 文字終端、捲動與 kprintf
 
+**中文** | [English](en/milestone2-tutorial.md)
+
 > **MYDOS 1.0 的更新**
 >
 > - 60 行的捲動測試已經從 `kmain` 拿掉，開機畫面改成逐項打勾的 `[ ok ]` 訊息。

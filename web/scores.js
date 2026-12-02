@@ -8,6 +8,7 @@
 // 資料庫有上限檢查和防洗版，看到離譜的分數到 Supabase 後台刪掉就好。
 
 const Scores = (() => {
+    const T = (zh, en) => (window.MYDOS_T ? window.MYDOS_T(zh, en) : zh);
     const cfg = window.MYDOS_GUESTBOOK || {};
     const enabled = !!(cfg.url && cfg.anonKey);
     const api = enabled ? cfg.url.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '') + '/rest/v1/scores' : '';
@@ -117,10 +118,10 @@ const Scores = (() => {
         const list = document.getElementById('hs-list');
         if (!list) return;
         list.textContent = '';
-        if (!enabled) { list.textContent = '這個網站還沒有設定線上排行榜。（站長：請看 docs/guestbook-setup.md）'; return; }
-        if (failed) { list.textContent = '排行榜暫時載入不了。'; return; }
+        if (!enabled) { list.textContent = T('這個網站還沒有設定線上排行榜。（站長：請看 docs/guestbook-setup.md）', 'Online high scores are not set up on this site yet. (Site owner: see docs/en/guestbook-setup.md)'); return; }
+        if (failed) { list.textContent = T('排行榜暫時載入不了。', 'Could not load the high scores right now.'); return; }
         const rows = boards[current] || [];
-        if (!rows.length) { list.textContent = '還沒有人上榜，玩一場 ' + current + ' 成為第一名吧！'; return; }
+        if (!rows.length) { list.textContent = T('還沒有人上榜，玩一場 ' + current + ' 成為第一名吧！', 'Nobody here yet. Play ' + current + ' and take #1!'); return; }
         const table = document.createElement('table');
         rows.forEach((e, i) => {
             const tr = table.insertRow();
@@ -136,5 +137,6 @@ const Scores = (() => {
         if (t) render(t.dataset.game);
     });
 
+    if (window.MYDOS_ON_LANG) window.MYDOS_ON_LANG(() => render());   // 切換語言就重畫
     return { enabled, load, patchDisk, submit, render };
 })();

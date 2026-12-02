@@ -1,5 +1,7 @@
 # MYDOS 教學：線上留言簿
 
+**中文** | [English](en/guestbook-setup.md)
+
 ## 目標與成果
 
 讓每個打開 MYDOS 網頁版的人，都能在 `C:\>` 打 `SIGN` 留下名字和一句話，下一個來的人就看得到。

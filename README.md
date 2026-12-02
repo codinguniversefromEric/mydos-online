@@ -2,6 +2,8 @@
 
 # MYDOS
 
+**中文** | [English](README.en.md)
+
 **MYDOS 1.0** — 一個從零開始、用 C 寫的 DOS 風格作業系統，為人類和 AI 一起設計。
 
 **▶ [直接在瀏覽器開機](https://codinguniversefromeric.github.io/mydos-online/)**
@@ -67,6 +69,8 @@ make serve-web                          # 本機預覽：http://localhost:8000
 
 之後每次 push 到 `main`，`.github/workflows/pages.yml` 都會自動重新建置並部署。詳見 [網頁版教學](docs/web-tutorial.md)。
 
+網頁會依瀏覽器語言顯示中文或英文，工作列上的 **EN / 中** 按鈕可以切換。
+
 ### 線上留言簿
 
 網頁版的訪客可以在 MYDOS 裡打 `SIGN` 留言，所有人用 `GUESTBOOK` 或桌面的「留言簿」都看得到。需要一個免費的 Supabase 資料庫，設定方式見 [留言簿教學](docs/guestbook-setup.md)。沒設定也能正常使用，只是留言只存在自己的分頁裡。
@@ -112,7 +116,7 @@ user/               使用者程式
 disk/               C 槽的初始內容（AUTOEXEC.BAT、README.TXT…）
 web/                網頁版（index.html、QEMU Wasm 載入腳本）
 tools/              下載 QEMU Wasm、發佈到 GitHub Pages 的腳本
-docs/               每個里程碑的教學
+docs/               每個里程碑的教學；docs/en/ 是英文版
 ```
 
 ## 教學

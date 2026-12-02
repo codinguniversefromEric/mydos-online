@@ -10,7 +10,7 @@
 <!-- 分享到 LINE、Discord、Facebook、X 時的預覽 -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="MYDOS 1.0 — a DOS-style OS you can boot in your browser">
-<meta property="og:description" content="從零開始用 C 寫的 64 位元作業系統：C:\> 命令列、FAT16 硬碟、批次檔、ring 3 程式保護。打開網頁就開機。">
+<meta property="og:description" content="A 64-bit DOS-style OS written from scratch in C: C:\> prompt, FAT16 disk, batch files, ring 3 programs, games. It boots right in your browser. 從零開始用 C 寫的 64 位元作業系統，打開網頁就開機。">
 <meta property="og:url" content="https://codinguniversefromeric.github.io/mydos-online/">
 <meta property="og:image" content="https://codinguniversefromeric.github.io/mydos-online/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -145,6 +145,8 @@
   .task.on { font-weight: bold; background: repeating-conic-gradient(#d4d4d4 0 25%, #eeeeee 0 50%) 0 0 / 2px 2px; }
   .task img, .task .glyph { width: 16px; height: 16px; flex: none; }
   .task span.t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lang { height: 24px; padding: 0 8px; margin-left: auto; flex: none; font-weight: bold !important; }
+  .lang + .tray { margin-left: 0; }
   .tray { margin-left: auto; height: 24px; padding: 0 10px; display: flex; align-items: center; font-variant-numeric: tabular-nums; flex: none; }
 
   /* ---- 開始選單 ---- */
@@ -176,16 +178,16 @@
       <span class="glyph" aria-hidden="true"></span><span class="label">README.TXT</span>
     </button>
     <button class="icon" type="button" data-open="guestbook">
-      <span class="glyph book" aria-hidden="true"></span><span class="label">留言簿</span>
+      <span class="glyph book" aria-hidden="true"></span><span class="label" data-en="Guestbook">留言簿</span>
     </button>
     <button class="icon" type="button" data-open="highscores">
-      <span class="glyph trophy" aria-hidden="true"></span><span class="label">排行榜</span>
+      <span class="glyph trophy" aria-hidden="true"></span><span class="label" data-en="High Scores">排行榜</span>
     </button>
     <a class="icon" href="https://github.com/codinguniversefromEric/mydos-online" target="_blank" rel="noopener">
-      <img src="favicon.svg" alt=""><span class="label">原始碼<br>(GitHub)</span>
+      <img src="favicon.svg" alt=""><span class="label" data-en="Source&lt;br&gt;(GitHub)">原始碼<br>(GitHub)</span>
     </a>
-    <a class="icon" href="https://github.com/codinguniversefromEric/mydos-online/tree/main/docs" target="_blank" rel="noopener">
-      <span class="glyph" aria-hidden="true"></span><span class="label">教學文件</span>
+    <a class="icon" href="https://github.com/codinguniversefromEric/mydos-online/tree/main/docs" data-href-en="https://github.com/codinguniversefromEric/mydos-online/tree/main/docs/en" target="_blank" rel="noopener">
+      <span class="glyph" aria-hidden="true"></span><span class="label" data-en="Tutorials">教學文件</span>
     </a>
   </nav>
 
@@ -218,42 +220,42 @@
     </div>
     <div class="paper sunken">
       <h1>MYDOS 1.0</h1>
-      <p>一個從零開始用 C 寫的 64 位元 DOS 風格作業系統，為人類和 AI 一起設計。左邊的黑色畫面不是錄影：瀏覽器裡真的跑著一台虛擬 PC，從 BIOS 一路開進 MYDOS 核心。</p>
-      <p>點一下黑色畫面就能打字，或直接點指令：<br>
+      <p data-en="A 64-bit DOS-style operating system written from scratch in C, designed for humans and AI together. The black screen is not a video: a real virtual PC is running in your browser, booting from the BIOS all the way into the MYDOS kernel.">一個從零開始用 C 寫的 64 位元 DOS 風格作業系統，為人類和 AI 一起設計。左邊的黑色畫面不是錄影：瀏覽器裡真的跑著一台虛擬 PC，從 BIOS 一路開進 MYDOS 核心。</p>
+      <p><span data-en="Click the black screen and type, or click a command:">點一下黑色畫面就能打字，或直接點指令：</span><br>
         <kbd data-cmd="HELP">HELP</kbd> <kbd data-cmd="DIR \BIN">DIR \BIN</kbd> <kbd data-cmd="DEMO Ada">DEMO Ada</kbd>
         <kbd data-cmd="GUESS">GUESS</kbd> <kbd data-cmd="LIFE">LIFE</kbd> <kbd data-cmd="CRASH">CRASH</kbd>
         <kbd data-cmd="MEM">MEM</kbd> <kbd data-cmd="TIME">TIME</kbd> <kbd data-cmd="SIGN">SIGN</kbd></p>
-      <p>遊戲（方向鍵操作，Q 離開）：<br>
+      <p><span data-en="Games (arrow keys, Q quits; Esc in CODEWORD):">遊戲（方向鍵操作，Q 離開）：</span><br>
         <kbd data-cmd="SNAKE">SNAKE</kbd> <kbd data-cmd="BLOCKS">BLOCKS</kbd> <kbd data-cmd="MINES">MINES</kbd>
-        <kbd data-cmd="2048">2048</kbd> <kbd data-cmd="CODEWORD">CODEWORD</kbd> <kbd data-cmd="GAMES">GAMES</kbd> <kbd data-cmd="SCORES">SCORES</kbd><br>玩完輸入名字就能登上所有人共用的「排行榜」。</p>
-      <p>輸入 <code>SIGN</code> 在線上留言簿留下你的名字和一句話，每個來開機的人都看得到（桌面上的「留言簿」）。</p>
-      <p><kbd>↑</kbd> <kbd>↓</kbd> 叫回之前的指令；<kbd>Ctrl</kbd>+<kbd>C</kbd> 結束程式；<code>COPY CON NOTE.TXT</code> 打字存檔，<kbd>Ctrl</kbd>+<kbd>Z</kbd> 再 <kbd>Enter</kbd> 結束。</p>
-      <p class="muted">FAT16 硬碟 · 批次檔與 AUTOEXEC.BAT · 程式在 ring 3 受保護執行 · 藍色當機畫面（PANIC）。C 槽的變更只存在這個分頁；重新整理就會重開機。建議使用電腦版 Chrome 或 Edge。<br>MYDOS 以 MIT 授權釋出；虛擬機是 QEMU（GPL-2.0），開機程式是 Limine（BSD-2）。<a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">授權與原始碼連結</a></p>
+        <kbd data-cmd="2048">2048</kbd> <kbd data-cmd="CODEWORD">CODEWORD</kbd> <kbd data-cmd="GAMES">GAMES</kbd> <kbd data-cmd="SCORES">SCORES</kbd><br><span data-en="Type your name when a game ends to get on the shared High Scores.">玩完輸入名字就能登上所有人共用的「排行榜」。</span></p>
+      <p data-en="Type &lt;code&gt;SIGN&lt;/code&gt; to leave your name and a message in the online guestbook. Everyone who boots MYDOS can read it (the Guestbook on the desktop).">輸入 <code>SIGN</code> 在線上留言簿留下你的名字和一句話，每個來開機的人都看得到（桌面上的「留言簿」）。</p>
+      <p data-en="&lt;kbd&gt;↑&lt;/kbd&gt; &lt;kbd&gt;↓&lt;/kbd&gt; recall earlier commands; &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;C&lt;/kbd&gt; stops a program; &lt;code&gt;COPY CON NOTE.TXT&lt;/code&gt; lets you type a file, end with &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Z&lt;/kbd&gt; then &lt;kbd&gt;Enter&lt;/kbd&gt;."><kbd>↑</kbd> <kbd>↓</kbd> 叫回之前的指令；<kbd>Ctrl</kbd>+<kbd>C</kbd> 結束程式；<code>COPY CON NOTE.TXT</code> 打字存檔，<kbd>Ctrl</kbd>+<kbd>Z</kbd> 再 <kbd>Enter</kbd> 結束。</p>
+      <p class="muted" data-en="FAT16 disk · batch files and AUTOEXEC.BAT · programs run protected in ring 3 · blue crash screen (PANIC). Changes to drive C: live only in this tab; reloading reboots. Best in desktop Chrome or Edge.&lt;br&gt;MYDOS is released under the MIT license; the virtual machine is QEMU (GPL-2.0) and the bootloader is Limine (BSD-2). &lt;a href=&quot;THIRD_PARTY_NOTICES.txt&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Licenses and source links&lt;/a&gt;">FAT16 硬碟 · 批次檔與 AUTOEXEC.BAT · 程式在 ring 3 受保護執行 · 藍色當機畫面（PANIC）。C 槽的變更只存在這個分頁；重新整理就會重開機。建議使用電腦版 Chrome 或 Edge。<br>MYDOS 以 MIT 授權釋出；虛擬機是 QEMU（GPL-2.0），開機程式是 Limine（BSD-2）。<a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">授權與原始碼連結</a></p>
     </div>
   </section>
 
   <section class="window raised hidden" id="guestbook" aria-label="留言簿">
     <div class="titlebar">
       <span class="glyph book" aria-hidden="true"></span>
-      <span class="name">GUESTBOOK - 留言簿</span>
+      <span class="name" data-en="GUESTBOOK">GUESTBOOK - 留言簿</span>
       <button type="button" class="raised" data-min="guestbook" title="Minimize">_</button>
       <button type="button" class="raised" title="Maximize" data-max="guestbook">□</button>
       <button type="button" class="raised" data-min="guestbook" title="Close">×</button>
     </div>
-    <div id="gb-list" class="sunken">載入中…</div>
-    <div class="gb-tip">想留言？在 MYDOS 裡輸入 <kbd data-cmd="SIGN">SIGN</kbd>，留言會出現在這裡，所有訪客都看得到。MYDOS 裡用 <kbd data-cmd="GUESTBOOK">GUESTBOOK</kbd> 也能讀（只顯示英文）。<br><b>請勿留下電話、地址、Email 等個人資料；</b>不當或廣告留言會被刪除。想刪掉自己的留言，請到 <a href="https://github.com/codinguniversefromEric/mydos-online/issues" target="_blank" rel="noopener">GitHub Issues</a> 告訴我們。</div>
+    <div id="gb-list" class="sunken">Loading… 載入中…</div>
+    <div class="gb-tip" data-en="Want to sign? Type &lt;kbd data-cmd=&quot;SIGN&quot;&gt;SIGN&lt;/kbd&gt; in MYDOS. Messages show up here for every visitor. Inside MYDOS, &lt;kbd data-cmd=&quot;GUESTBOOK&quot;&gt;GUESTBOOK&lt;/kbd&gt; reads them too (ASCII only).&lt;br&gt;&lt;b&gt;Please do not post phone numbers, addresses, e-mail or other personal info;&lt;/b&gt; rude or spam messages get deleted. To remove your own message, tell us on &lt;a href=&quot;https://github.com/codinguniversefromEric/mydos-online/issues&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub Issues&lt;/a&gt;.">想留言？在 MYDOS 裡輸入 <kbd data-cmd="SIGN">SIGN</kbd>，留言會出現在這裡，所有訪客都看得到。MYDOS 裡用 <kbd data-cmd="GUESTBOOK">GUESTBOOK</kbd> 也能讀（只顯示英文）。<br><b>請勿留下電話、地址、Email 等個人資料；</b>不當或廣告留言會被刪除。想刪掉自己的留言，請到 <a href="https://github.com/codinguniversefromEric/mydos-online/issues" target="_blank" rel="noopener">GitHub Issues</a> 告訴我們。</div>
   </section>
   <section class="window raised hidden" id="highscores" aria-label="排行榜">
     <div class="titlebar">
       <span class="glyph trophy" aria-hidden="true"></span>
-      <span class="name">HIGH SCORES - 排行榜</span>
+      <span class="name" data-en="HIGH SCORES">HIGH SCORES - 排行榜</span>
       <button type="button" class="raised" data-min="highscores" title="Minimize">_</button>
       <button type="button" class="raised" title="Maximize" data-max="highscores">□</button>
       <button type="button" class="raised" data-min="highscores" title="Close">×</button>
     </div>
     <div class="hs-tabs"><button type="button" data-game="SNAKE" class="on">SNAKE</button><button type="button" data-game="BLOCKS">BLOCKS</button><button type="button" data-game="2048">2048</button><button type="button" data-game="CODEWORD">CODEWORD</button></div>
-    <div id="hs-list" class="sunken">載入中…</div>
-    <div class="gb-tip">玩完 <kbd data-cmd="SNAKE">SNAKE</kbd> <kbd data-cmd="BLOCKS">BLOCKS</kbd> <kbd data-cmd="2048">2048</kbd> <kbd data-cmd="CODEWORD">CODEWORD</kbd> 輸入名字就會上榜。MYDOS 裡打 <kbd data-cmd="SCORES">SCORES</kbd> 也看得到（開機時的排名）。名字請勿用真實個資。</div>
+    <div id="hs-list" class="sunken">Loading… 載入中…</div>
+    <div class="gb-tip" data-en="Finish &lt;kbd data-cmd=&quot;SNAKE&quot;&gt;SNAKE&lt;/kbd&gt; &lt;kbd data-cmd=&quot;BLOCKS&quot;&gt;BLOCKS&lt;/kbd&gt; &lt;kbd data-cmd=&quot;2048&quot;&gt;2048&lt;/kbd&gt; &lt;kbd data-cmd=&quot;CODEWORD&quot;&gt;CODEWORD&lt;/kbd&gt; and type your name to get listed. In MYDOS, &lt;kbd data-cmd=&quot;SCORES&quot;&gt;SCORES&lt;/kbd&gt; shows the board as of boot time. Please do not use your real personal info as a name.">玩完 <kbd data-cmd="SNAKE">SNAKE</kbd> <kbd data-cmd="BLOCKS">BLOCKS</kbd> <kbd data-cmd="2048">2048</kbd> <kbd data-cmd="CODEWORD">CODEWORD</kbd> 輸入名字就會上榜。MYDOS 裡打 <kbd data-cmd="SCORES">SCORES</kbd> 也看得到（開機時的排名）。名字請勿用真實個資。</div>
   </section>
 </main>
 
@@ -261,13 +263,13 @@
   <div class="side"><b>MYDOS</b> 1.0</div>
   <ul>
     <li><button type="button" data-open="readme"><span class="glyph" aria-hidden="true"></span>README.TXT</button></li>
-    <li><button type="button" data-open="guestbook"><span class="glyph book" aria-hidden="true"></span>留言簿</button></li>
-    <li><button type="button" data-open="highscores"><span class="glyph trophy" aria-hidden="true"></span>排行榜</button></li>
-    <li><a href="https://github.com/codinguniversefromEric/mydos-online" target="_blank" rel="noopener"><img src="favicon.svg" alt="">原始碼（GitHub）</a></li>
-    <li><a href="https://github.com/codinguniversefromEric/mydos-online/tree/main/docs" target="_blank" rel="noopener"><span class="glyph" aria-hidden="true"></span>教學文件</a></li>
-    <li><a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener"><span class="glyph" aria-hidden="true"></span>授權與第三方聲明</a></li>
+    <li><button type="button" data-open="guestbook"><span class="glyph book" aria-hidden="true"></span><span data-en="Guestbook">留言簿</span></button></li>
+    <li><button type="button" data-open="highscores"><span class="glyph trophy" aria-hidden="true"></span><span data-en="High Scores">排行榜</span></button></li>
+    <li><a href="https://github.com/codinguniversefromEric/mydos-online" target="_blank" rel="noopener"><img src="favicon.svg" alt=""><span data-en="Source code (GitHub)">原始碼（GitHub）</span></a></li>
+    <li><a href="https://github.com/codinguniversefromEric/mydos-online/tree/main/docs" data-href-en="https://github.com/codinguniversefromEric/mydos-online/tree/main/docs/en" target="_blank" rel="noopener"><span class="glyph" aria-hidden="true"></span><span data-en="Tutorials">教學文件</span></a></li>
+    <li><a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener"><span class="glyph" aria-hidden="true"></span><span data-en="Licenses &amp; notices">授權與第三方聲明</span></a></li>
     <hr>
-    <li><button type="button" onclick="location.reload()"><img src="favicon.svg" alt="">重新開機…</button></li>
+    <li><button type="button" onclick="location.reload()"><img src="favicon.svg" alt=""><span data-en="Restart…">重新開機…</span></button></li>
   </ul>
 </div>
 
@@ -275,8 +277,9 @@
   <button type="button" class="start raised" id="startbtn"><img src="favicon.svg" alt="">Start</button>
   <button type="button" class="task raised on" data-task="mydos"><img src="favicon.svg" alt=""><span class="t">MYDOS Prompt</span></button>
   <button type="button" class="task raised" data-task="readme"><span class="glyph" aria-hidden="true"></span><span class="t">README.TXT</span></button>
-  <button type="button" class="task raised" data-task="guestbook"><span class="glyph book" aria-hidden="true"></span><span class="t">留言簿</span></button>
-  <button type="button" class="task raised" data-task="highscores"><span class="glyph trophy" aria-hidden="true"></span><span class="t">排行榜</span></button>
+  <button type="button" class="task raised" data-task="guestbook"><span class="glyph book" aria-hidden="true"></span><span class="t" data-en="Guestbook">留言簿</span></button>
+  <button type="button" class="task raised" data-task="highscores"><span class="glyph trophy" aria-hidden="true"></span><span class="t" data-en="High Scores">排行榜</span></button>
+  <button type="button" class="lang raised" id="langbtn" title="中文 / English">EN</button>
   <div class="tray sunken" id="clock">--:--</div>
 </footer>
 
@@ -284,6 +287,7 @@
 <script src="coi-serviceworker.js"></script>
 <script src="vendor/xterm.js"></script>
 <script src="vendor/xterm-pty.js"></script>
+<script src="i18n.js"></script>
 <script src="guestbook-config.js"></script>
 <script src="guestbook.js"></script>
 <script src="scores.js"></script>
@@ -310,7 +314,7 @@
   }
   function showWin(id) {
     const w = win(id);
-    if (!w.dataset.placed && id === 'guestbook') {            // 第一次打開：放在畫面中間偏右
+    if (!w.dataset.placed && (id === 'guestbook' || id === 'highscores')) {   // 第一次打開：放在畫面右邊
       w.classList.remove('hidden');
       w.style.left = Math.max(0, desk.clientWidth - w.offsetWidth - 24) + 'px';
       w.style.top = '24px';
@@ -512,14 +516,13 @@
     });
 
     // 說明裡的指令按鈕：替你把指令打進去
-    document.querySelectorAll('kbd[data-cmd]').forEach((k) => {
-      k.title = 'Run ' + k.dataset.cmd;
-      k.addEventListener('click', () => {
-        if (!ready) return;
-        focusWin('mydos');
-        term.focus();
-        term.paste(k.dataset.cmd + '\r');
-      });
+    // 用事件委派：切換語言會重建這些按鈕，直接綁在按鈕上的監聽器會不見
+    document.addEventListener('click', (e) => {
+      const k = e.target.closest('kbd[data-cmd]');
+      if (!k || !ready) return;
+      focusWin('mydos');
+      term.focus();
+      term.paste(k.dataset.cmd + '\r');
     });
 
     showStatus('Booting the virtual PC…');

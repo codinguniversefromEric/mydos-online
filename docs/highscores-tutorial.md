@@ -1,5 +1,7 @@
 # MYDOS 教學：線上排行榜
 
+**中文** | [English](en/highscores-tutorial.md)
+
 ## 目標與成果
 
 SNAKE、BLOCKS、2048、CODEWORD 玩完後，輸入名字就能登上所有訪客共用的排行榜：

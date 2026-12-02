@@ -1,5 +1,7 @@
 # MYDOS 教學：網頁版 — 在瀏覽器裡開機
 
+**中文** | [English](en/web-tutorial.md)
+
 ## 目標與成果
 
 讓任何人打開一個網址就能用 MYDOS，不用裝 WSL、QEMU，也不用編譯。

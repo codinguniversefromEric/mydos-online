@@ -8,6 +8,7 @@
 // 寫進 BOOK.TXT 前一律只留可印的 ASCII；網頁視窗用 textContent 顯示，不會被當成 HTML。
 
 const Guestbook = (() => {
+    const T = (zh, en) => (window.MYDOS_T ? window.MYDOS_T(zh, en) : zh);
     const cfg = window.MYDOS_GUESTBOOK || {};
     const enabled = !!(cfg.url && cfg.anonKey);
     // 網址只要專案根目錄；就算多貼了 /rest/v1/ 也自動去掉
@@ -109,10 +110,10 @@ const Guestbook = (() => {
         if (!list) return;
         list.textContent = '';
         if (!enabled) {
-            list.textContent = '這個網站還沒有設定線上留言簿。（站長：請看 docs/guestbook-setup.md）';
+            list.textContent = T('這個網站還沒有設定線上留言簿。（站長：請看 docs/guestbook-setup.md）', 'The online guestbook is not set up on this site yet. (Site owner: see docs/en/guestbook-setup.md)');
             return;
         }
-        if (!entries.length) { list.textContent = '還沒有留言，成為第一個吧！'; return; }
+        if (!entries.length) { list.textContent = T('還沒有留言，成為第一個吧！', 'No messages yet. Be the first!'); return; }
         for (const e of entries) {
             const div = document.createElement('div');
             div.className = 'gb-entry';
@@ -128,5 +129,6 @@ const Guestbook = (() => {
         }
     }
 
+    if (window.MYDOS_ON_LANG) window.MYDOS_ON_LANG(() => render());   // 切換語言就重畫
     return { enabled, load, patchDisk, sign, render };
 })();

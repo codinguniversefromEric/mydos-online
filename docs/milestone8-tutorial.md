@@ -1,5 +1,7 @@
 # MYDOS 教學：里程碑 8 — 批次檔、AUTOEXEC.BAT 與指令歷史（v1.0）
 
+**中文** | [English](en/milestone8-tutorial.md)
+
 ## 目標與成果
 
 最後一個里程碑補上讓 DOS「好用」的三樣東西：把指令存成檔案自動執行的**批次檔**、開機自動執行的 **AUTOEXEC.BAT**，以及用方向鍵叫回之前打過的指令。完成後就是 **MYDOS 1.0**。

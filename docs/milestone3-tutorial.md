@@ -1,5 +1,7 @@
 # MYDOS 教學：里程碑 3 — 中斷、鍵盤與命令列
 
+**中文** | [English](en/milestone3-tutorial.md)
+
 > **MYDOS 1.0 的更新**
 >
 > - 這份教學是用 Limine v9 寫的。換成 Limine v11（base revision 6）後鍵盤會沒反應，原因是 Limine v11 把 Local APIC 的 LINT0 遮蔽了，修法在[里程碑 4](milestone4-tutorial.md) 最後一節（`apic.c`），`keyboard_init` 也補上了完整的 8042 初始化。

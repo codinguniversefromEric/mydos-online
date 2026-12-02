@@ -1,5 +1,7 @@
 # MYDOS 教學：從零做出會開機的作業系統
 
+**中文** | [English](en/milestone1-tutorial.md)
+
 > **MYDOS 1.0 的更新**
 >
 > - 這份教學記錄的是里程碑 1 當時的寫法：所有程式都在一個約 150 行的 `main.c` 裡。1.0 版已經拆成 `term.c`（畫字）、`serial.c`（序列埠）、`io.h`（`outb`/`inb`）、`string.c`（`memcpy` 等）這些檔案，觀念完全一樣，只是位置不同。
